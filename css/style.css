@@ -535,6 +535,20 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
   background: linear-gradient(transparent 60%, var(--yellow) 60%);
 }
 .article p { margin: 0 0 1em; }
+/* 立場ごとの区切り */
+.article .part {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 3.2rem 0 0.4rem;
+  padding-top: 1.6rem;
+  border-top: 2px dashed var(--mint-dark);
+}
+.article .part .rel-icon-wrap { width: 2.6rem; height: 2.6rem; }
+.article .part .rel-icon { width: 1.5rem; height: 1.5rem; }
+.article .part-label { font-size: 1.05rem; font-weight: 900; color: var(--mint-dark); }
+.article .part-lead { font-size: 0.9rem; color: #555; }
+.article .part + .part-lead + h2 { margin-top: 0.8rem; }
 .article .examples { list-style: none; padding: 0; }
 .article .examples li {
   margin-bottom: 0.6rem;
