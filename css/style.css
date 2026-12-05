@@ -76,6 +76,7 @@ button, input, textarea {
 /* 見出しは文節の切れ目でだけ改行する */
 .hero-title span { display: inline-block; }
 .logo span { color: var(--mint-dark); }
+.logo small { font-size: 0.6em; font-weight: 700; margin-right: 0.6em; color: inherit; }
 .site-nav { display: flex; gap: 0.5rem; }
 .site-nav a {
   padding: 0.3em 0.9em;
