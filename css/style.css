@@ -580,6 +580,97 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
 }
 .merits h3 { margin: 0 0 0.3rem; font-size: 1.1rem; }
 .merits p { margin: 0; }
+/* 関係図（3者を横一列に並べ、下に地図＝土台。狭い画面では縦に並べる） */
+.relation { margin: 1.4rem calc(-1 * clamp(0rem, 6vw, 6rem)) 1.8rem; }
+.rel-actors { display: flex; align-items: stretch; }
+.rel-node {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1rem 0.8rem 0.9rem;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  text-align: center;
+}
+/* 各アクターから土台へ伸びる柱 */
+.rel-node::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: calc(1.6rem + 2px);
+  border-left: 3px solid var(--ink);
+}
+.rel-icon-wrap {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--yellow);
+}
+.rel-icon { width: 1.8rem; height: 1.8rem; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rel-role { display: block; font-weight: 900; line-height: 1.4; }
+.rel-desc { display: block; font-size: 0.8rem; line-height: 1.5; color: #555; }
+.rel-use {
+  margin-top: auto;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--mint-light);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.rel-arrow {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  width: 7rem;
+  padding: 0 0.3rem;
+}
+.rel-label {
+  padding: 0.25rem 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--yellow);
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1.35;
+  text-align: center;
+}
+.rel-mark { width: 100%; height: 1.1rem; fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.rel-base {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.6rem;
+  padding: 1rem 1.2rem;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--mint);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.rel-base .rel-icon-wrap { background: var(--white); }
+.rel-base .rel-role { font-size: 1.15rem; }
+.rel-base .rel-desc { color: var(--ink); }
+@media (max-width: 760px) {
+  .relation { margin-left: 0; margin-right: 0; }
+  .rel-actors { flex-direction: column; }
+  .rel-node::after { display: none; }
+  .rel-arrow { flex-direction: row-reverse; width: auto; padding: 0.5rem 0; gap: 0.6rem; }
+  .rel-label br { display: none; }
+  .rel-mark { width: 2.6rem; transform: rotate(90deg); }
+  .rel-base { margin-top: 1.2rem; text-align: left; }
+}
 
 /* ---------- スマホ ---------- */
 @media (max-width: 640px) {
