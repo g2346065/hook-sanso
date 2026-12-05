@@ -567,6 +567,19 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
 .steps strong { display: block; font-size: 1.1rem; }
 .note { padding: 0.7rem 1rem; background: var(--mint-light); border-radius: 10px; font-size: 0.95rem; }
 #howto { scroll-margin-top: 80px; }
+.tips { padding-left: 1.4em; }
+.tips li { margin-bottom: 0.9rem; }
+.tips li::marker { color: var(--mint-dark); font-weight: 900; }
+.tips strong { display: block; }
+.merits { display: grid; gap: 0.9rem; }
+.merits section {
+  padding: 0.9rem 1.1rem;
+  border: var(--line);
+  border-radius: var(--radius);
+  box-shadow: 4px 4px 0 var(--mint);
+}
+.merits h3 { margin: 0 0 0.3rem; font-size: 1.1rem; }
+.merits p { margin: 0; }
 
 /* ---------- スマホ ---------- */
 @media (max-width: 640px) {
