@@ -4,7 +4,7 @@
 -- 何度実行しても同じ結果になるように書いてあります（既存データは消えません）。
 -- =========================================================
 
--- ---------- つぶやき ----------
+-- ---------- シェア ----------
 create table if not exists public.hooks (
   id         uuid primary key default gen_random_uuid(),
   name       text not null check (char_length(btrim(name)) between 1 and 30),

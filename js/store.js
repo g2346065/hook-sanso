@@ -161,7 +161,7 @@ const remote = {
   async listHooks() {
     const sb = await client();
     const { data, error } = await sb.from("hooks").select("id,name,meaning,lat,lng,created_at").order("created_at");
-    if (error) fail(error, "つぶやきを読み込めませんでした");
+    if (error) fail(error, "シェアを読み込めませんでした");
     return data;
   },
   async addHook(h) {

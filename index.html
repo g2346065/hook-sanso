@@ -27,7 +27,7 @@
       <div class="hero-text">
         <!-- 文章は about_draft.md の案α（決定） -->
         <h1 class="hero-title"><span>いつもならスルーする、</span><span>ちょっとした引っかかりに、</span><span>名前をつけてみる。</span></h1>
-        <p class="hero-lead">五感をひらいて、自転車で地域を散走。いいこと、わるいこと、奇妙なこと——気になったら速度を落として、じっくり感じて、そのHOOKに名づけて、できたら地図につぶやく。</p>
+        <p class="hero-lead">五感をひらいて、自転車で地域を散走。いいこと、わるいこと、奇妙なこと——気になったら速度を落として、じっくり感じて、そのHOOKに名づけて、できたら地図にシェアする。</p>
         <p class="hero-sub">名前が集まると、まだ誰も言葉にしていなかった地域の課題が見えてきます。</p>
         <div class="hero-btns">
           <a class="btn btn-mint" href="about.html">HOOK散走とは？ →</a>
@@ -48,12 +48,12 @@
 
       <div class="map-ui map-filter" id="filter" role="group" aria-label="表示切り替え">
         <button type="button" data-filter="all" aria-pressed="true">すべて</button>
-        <button type="button" data-filter="hooks" aria-pressed="false">つぶやき</button>
+        <button type="button" data-filter="hooks" aria-pressed="false">シェア</button>
         <button type="button" data-filter="events" aria-pressed="false">イベント</button>
       </div>
 
       <button type="button" class="map-ui map-locate" id="locateBtn" title="現在地へ" aria-label="現在地へ">◎</button>
-      <button type="button" class="map-ui btn btn-mint map-tweet" id="tweetBtn">つぶやく</button>
+      <button type="button" class="map-ui btn btn-mint map-tweet" id="tweetBtn">シェアする</button>
       <div class="map-ui demo-badge" id="demoBadge" hidden>デモモード（ダミーデータ）</div>
 
       <div class="center-pin" id="centerPin" aria-hidden="true"></div>
@@ -67,7 +67,7 @@
         </div>
       </div>
 
-      <!-- つぶやき（名前）入力 -->
+      <!-- シェア（名前）入力 -->
       <form class="sheet" id="nameSheet" autocomplete="off">
         <label for="hookName">この気づきに名前をつけると？</label>
         <input type="text" id="hookName" maxlength="30" placeholder="例：夜だけ商店街、朝の関所、闇トンネル" required>
@@ -77,7 +77,7 @@
         <div class="counter"><span id="meaningCount">0</span> / 100</div>
         <div class="actions">
           <button type="button" class="btn btn-ghost" data-action="cancel-name">やめる</button>
-          <button type="submit" class="btn btn-mint">つぶやく</button>
+          <button type="submit" class="btn btn-mint">シェアする</button>
         </div>
       </form>
     </section>

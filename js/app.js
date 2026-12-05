@@ -1,4 +1,4 @@
-// トップページ：地図・つぶやき・イベント
+// トップページ：地図・シェア・イベント
 import * as store from "./store.js";
 import {
   esc, fmtFull, fmtRange, toLocalInput, statusOf, statusBadge,
@@ -216,7 +216,7 @@ $("tweetBtn").addEventListener("click", () => startPlacing("hook"));
 $("announceBtn").addEventListener("click", () => startPlacing("event"));
 $("reportBtn").addEventListener("click", () => startPlacing("report"));
 
-// ---------- つぶやき投稿 ----------
+// ---------- シェア投稿 ----------
 nameInput.addEventListener("input", () => {
   $("nameCount").textContent = String(nameInput.value.length);
 });
@@ -237,7 +237,7 @@ nameSheet.addEventListener("submit", async (e) => {
     });
     endPlacing();
     await refresh();
-    toast("つぶやきました！");
+    toast("シェアしました！");
     const m = hookMarkers.get(hook.id);
     if (m) hookLayer.zoomToShowLayer(m, () => m.openPopup());
   } catch (err) {
