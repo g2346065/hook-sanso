@@ -70,8 +70,11 @@
       <!-- つぶやき（名前）入力 -->
       <form class="sheet" id="nameSheet" autocomplete="off">
         <label for="hookName">この気づきに名前をつけると？</label>
-        <input type="text" id="hookName" maxlength="30" placeholder="例：カレー時空、朝の関所、崖っぷち歩道" required>
+        <input type="text" id="hookName" maxlength="30" placeholder="例：夜だけ商店街、朝の関所、闇トンネル" required>
         <div class="counter"><span id="nameCount">0</span> / 30</div>
+        <label for="hookMeaning">どんな意味？ <span class="optional">（任意）</span></label>
+        <textarea id="hookMeaning" maxlength="100" rows="2" placeholder="例：夜になると急にシャッターが閉まって、別の通りみたいになる"></textarea>
+        <div class="counter"><span id="meaningCount">0</span> / 100</div>
         <div class="actions">
           <button type="button" class="btn btn-ghost" data-action="cancel-name">やめる</button>
           <button type="submit" class="btn btn-mint">つぶやく</button>

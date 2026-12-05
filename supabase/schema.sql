@@ -12,6 +12,9 @@ create table if not exists public.hooks (
   lng        double precision not null check (lng between -180 and 180),
   created_at timestamptz not null default now()
 );
+-- 名前の意味（任意・100文字まで）。後から追加した列なので、既存の表にも足す
+alter table public.hooks add column if not exists meaning text not null default ''
+  check (char_length(meaning) <= 100);
 
 -- ---------- イベント（告知） ----------
 create table if not exists public.events (
@@ -67,7 +70,7 @@ revoke all on public.hooks, public.events, public.event_reports from anon, authe
 grant select on public.hooks, public.events, public.event_reports to anon, authenticated;
 
 -- 追加できる列を限定（id や created_at は勝手に決められないようにする）
-grant insert (name, lat, lng) on public.hooks to anon, authenticated;
+grant insert (name, meaning, lat, lng) on public.hooks to anon, authenticated;
 grant insert (title, starts_at, ends_at, place_name, description, organizer, url, lat, lng)
   on public.events to anon, authenticated;
 grant insert (event_id, method, participants, issues)
@@ -93,3 +96,6 @@ drop policy if exists "誰でも読める" on public.event_reports;
 drop policy if exists "誰でも追加できる" on public.event_reports;
 create policy "誰でも読める"     on public.event_reports for select to anon, authenticated using (true);
 create policy "誰でも追加できる" on public.event_reports for insert to anon, authenticated with check (true);
+
+-- 列を追加・変更したことを、Supabase の API にすぐ反映させる
+notify pgrst, 'reload schema';

@@ -11,10 +11,10 @@ function cleanText(value, max) {
   return s.length > max ? s.slice(0, max) : s;
 }
 
-function cleanHook({ name, lat, lng }) {
+function cleanHook({ name, meaning, lat, lng }) {
   const n = cleanText(name, 30);
   if (!n) throw new Error("名前を入力してください");
-  return { name: n, lat, lng };
+  return { name: n, meaning: cleanText(meaning, 100), lat, lng };
 }
 
 function cleanEvent(e) {
@@ -160,13 +160,13 @@ async function fetchEvent(sb, id) {
 const remote = {
   async listHooks() {
     const sb = await client();
-    const { data, error } = await sb.from("hooks").select("id,name,lat,lng,created_at").order("created_at");
+    const { data, error } = await sb.from("hooks").select("id,name,meaning,lat,lng,created_at").order("created_at");
     if (error) fail(error, "つぶやきを読み込めませんでした");
     return data;
   },
   async addHook(h) {
     const sb = await client();
-    const { data, error } = await sb.from("hooks").insert(cleanHook(h)).select("id,name,lat,lng,created_at").single();
+    const { data, error } = await sb.from("hooks").insert(cleanHook(h)).select("id,name,meaning,lat,lng,created_at").single();
     if (error) fail(error, POST_FAILED);
     return data;
   },

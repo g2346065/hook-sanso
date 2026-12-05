@@ -13,9 +13,9 @@ export function createDummyData() {
   seq = 0;
   const hooks = [
     // 世田谷・等々力〜二子玉川あたり
-    { name: "カレー時空", lat: 35.6075, lng: 139.6505, created_at: at(-3, 17, 42) },
-    { name: "朝の関所", lat: 35.6118, lng: 139.6268, created_at: at(-10, 8, 5) },
-    { name: "崖っぷち歩道", lat: 35.6055, lng: 139.6488, created_at: at(-6, 15, 20) },
+    { name: "カレー時空", meaning: "夕方になると、どの家からもカレーの匂いがしてきて時間が止まったように感じる", lat: 35.6075, lng: 139.6505, created_at: at(-3, 17, 42) },
+    { name: "朝の関所", meaning: "朝だけ通学の列ができて、自転車がなかなか通れない", lat: 35.6118, lng: 139.6268, created_at: at(-10, 8, 5) },
+    { name: "崖っぷち歩道", meaning: "歩道が急に途切れて、車道に出るしかなくなる", lat: 35.6055, lng: 139.6488, created_at: at(-6, 15, 20) },
     { name: "崖っぷち歩道", lat: 35.6031, lng: 139.6532, created_at: at(-6, 15, 48) },
     { name: "ひとりごとを言う坂", lat: 35.6088, lng: 139.6462, created_at: at(-5, 10, 12) },
     { name: "風の抜け道", lat: 35.6103, lng: 139.6401, created_at: at(-2, 9, 30) },

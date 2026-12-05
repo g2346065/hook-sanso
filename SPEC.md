@@ -153,6 +153,7 @@
 |---|---|---|
 | id | uuid | 自動 |
 | name | text | 気づきに付けた名前（1〜30文字） |
+| meaning | text | 名前の意味（任意・100文字まで） |
 | lat / lng | double | 位置 |
 | created_at | timestamptz | 投稿日時（自動） |
 

@@ -14,6 +14,7 @@ const wrap = $("mapWrap");
 const placeSheet = $("placeSheet");
 const nameSheet = $("nameSheet");
 const nameInput = $("hookName");
+const meaningInput = $("hookMeaning");
 
 let hooks = [];
 let events = [];
@@ -56,7 +57,11 @@ function hookMarker(h) {
     popupAnchor: [0, -12],
   });
   return L.marker([h.lat, h.lng], { icon, title: h.name, alt: h.name })
-    .bindPopup(`<div class="popup-name">「${esc(h.name)}」</div><div class="popup-date">${fmtFull(h.created_at)}</div>`);
+    .bindPopup(
+      `<div class="popup-name">「${esc(h.name)}」</div>`
+      + (h.meaning ? `<p class="popup-meaning">${esc(h.meaning)}</p>` : "")
+      + `<div class="popup-date">${fmtFull(h.created_at)}</div>`,
+    );
 }
 
 function eventMarker(ev) {
@@ -174,6 +179,7 @@ function endPlacing() {
   nameSheet.classList.remove("open");
   nameSheet.reset();
   $("nameCount").textContent = "0";
+  $("meaningCount").textContent = "0";
 }
 
 function confirmPlace() {
@@ -214,6 +220,9 @@ $("reportBtn").addEventListener("click", () => startPlacing("report"));
 nameInput.addEventListener("input", () => {
   $("nameCount").textContent = String(nameInput.value.length);
 });
+meaningInput.addEventListener("input", () => {
+  $("meaningCount").textContent = String(meaningInput.value.length);
+});
 
 nameSheet.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -222,6 +231,7 @@ nameSheet.addEventListener("submit", async (e) => {
   try {
     const hook = await store.addHook({
       name: nameInput.value,
+      meaning: meaningInput.value,
       lat: Number(nameSheet.dataset.lat),
       lng: Number(nameSheet.dataset.lng),
     });
