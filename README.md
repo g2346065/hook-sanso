@@ -17,4 +17,4 @@
 ## 技術
 HTML / CSS / JavaScript（ビルド不要）、Leaflet + OpenStreetMap、Supabase、GitHub Pages
 
-© 2026 HOOK散走 ／ 東京都市大学デザイン・データ科学科
+2026 HOOK散走
