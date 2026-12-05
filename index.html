@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HOOK散走 ｜ 街の引っかかりに名前をつけよう</title>
+  <meta name="description" content="自転車で走って気づいたことに名前を付けて、地図につぶやくHOOK散走のプラットフォーム。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">HOOK<span>散走</span></a>
+    <nav class="site-nav">
+      <a href="index.html" aria-current="page">地図</a>
+      <a href="about.html">HOOK散走とは</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- コンセプト（文章はあとで差し替え） -->
+    <section class="hero">
+      <div class="hero-text">
+        <!-- 文章は about_draft.md の案α（決定） -->
+        <h1 class="hero-title"><span>いつもならスルーする、</span><span>ちょっとした引っかかりに、</span><span>名前をつけてみる。</span></h1>
+        <p class="hero-lead">五感をひらいて、自転車で地域を散走。いいこと、わるいこと、奇妙なこと——気になったら止まって、名づけて、地図につぶやく。</p>
+        <p class="hero-sub">名前が集まると、まだ誰も言葉にしていなかった地域の課題が見えてきます。</p>
+        <a class="btn btn-mint" href="about.html#howto">HOOK散走のやり方を見る →</a>
+      </div>
+      <img class="hero-illust" src="img/illust.png" alt="" width="997" height="998">
+    </section>
+
+    <!-- 地図 -->
+    <section class="map-wrap" id="mapWrap" aria-label="HOOK散走の地図">
+      <div id="map"></div>
+
+      <form class="map-ui map-search" id="searchForm" role="search">
+        <input type="text" id="searchInput" placeholder="地名や住所で探す" aria-label="地名や住所で探す">
+        <button type="submit" aria-label="検索">🔍</button>
+      </form>
+
+      <div class="map-ui map-filter" id="filter" role="group" aria-label="表示切り替え">
+        <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+        <button type="button" data-filter="hooks" aria-pressed="false">つぶやき</button>
+        <button type="button" data-filter="events" aria-pressed="false">イベント</button>
+      </div>
+
+      <button type="button" class="map-ui map-locate" id="locateBtn" title="現在地へ" aria-label="現在地へ">◎</button>
+      <button type="button" class="map-ui btn btn-mint map-tweet" id="tweetBtn">つぶやく</button>
+      <div class="map-ui demo-badge" id="demoBadge" hidden>デモモード（ダミーデータ）</div>
+
+      <div class="center-pin" id="centerPin" aria-hidden="true"></div>
+
+      <!-- 場所合わせ -->
+      <div class="sheet" id="placeSheet">
+        <p>地図を動かして、ピンを気づいた場所に合わせてください</p>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" data-action="cancel-place">やめる</button>
+          <button type="button" class="btn btn-mint" data-action="confirm-place">ここにする</button>
+        </div>
+      </div>
+
+      <!-- つぶやき（名前）入力 -->
+      <form class="sheet" id="nameSheet" autocomplete="off">
+        <label for="hookName">この気づきに名前をつけると？</label>
+        <input type="text" id="hookName" maxlength="30" placeholder="例：カレー時空、朝の関所、崖っぷち歩道" required>
+        <div class="counter"><span id="nameCount">0</span> / 30</div>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" data-action="cancel-name">やめる</button>
+          <button type="submit" class="btn btn-mint">つぶやく</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- イベントの帯 -->
+    <section class="band" aria-labelledby="bandTitle">
+      <div class="band-head">
+        <h2 id="bandTitle">この辺りのHOOK散走</h2>
+        <div class="band-actions">
+          <button type="button" class="btn btn-yellow" id="announceBtn">イベントを告知</button>
+          <button type="button" class="btn btn-mint" id="reportBtn">やったことを報告</button>
+          <a class="btn" href="about.html#howto">HOOK散走のやり方を見る →</a>
+        </div>
+      </div>
+      <div class="band-track" id="bandTrack">
+        <div class="band-inner" id="bandInner"></div>
+      </div>
+      <p class="band-empty" id="bandEmpty" hidden>この範囲にはまだイベントがありません</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">© 2026 HOOK散走 ／ 東京都市大学デザイン・データ科学科</footer>
+
+  <dialog id="dialog">
+    <button type="button" class="dialog-close" aria-label="閉じる" data-action="close-dialog">×</button>
+    <div class="dialog-body" id="dialogBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
