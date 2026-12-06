@@ -23,6 +23,11 @@ const PARTS = {
     <circle cx="14" cy="17.5" r="1.8" fill="${INK}"/>
     <circle cx="26" cy="17.5" r="1.8" fill="${INK}"/>
     <circle cx="20" cy="28" r="2.6" fill="none" stroke="${INK}" stroke-width="2.2"/>`,
+  // まだ誰も押していない：表情のない顔（「押してね」と待っている）
+  blank: `
+    <circle cx="14" cy="18" r="2.1" fill="${INK}"/>
+    <circle cx="26" cy="18" r="2.1" fill="${INK}"/>
+    <path d="M15 27 H25" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`,
   // 青ざめ：おでこの縦線、ゆがんだ口、冷や汗
   hiyatto: `
     <path d="M13 6.5 V11.5 M17.5 5.5 V11 M22 5.5 V11 M26.5 6.5 V11.5" stroke="#3f6fb0" stroke-width="1.8" stroke-linecap="round"/>
@@ -42,8 +47,9 @@ export const FACES = {
 export const FACE_ORDER = ["omoshiroi", "hokkori", "fushigi", "hiyatto"];
 
 // colored = false のときは色を付けない（まだ自分が押していない顔）
+// kind = "blank" は、まだ誰も押していないHOOKのピン（シェアの色＝ミント）
 export function faceSvg(kind, { colored = true } = {}) {
-  const fill = colored ? FACES[kind].color : "#f4f4f4";
+  const fill = kind === "blank" ? "#a8dcd6" : colored ? FACES[kind].color : "#f4f4f4";
   return `<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">`
     + `<circle cx="20" cy="20" r="17.5" fill="${fill}" stroke="${INK}" stroke-width="2.4"/>`
     + PARTS[kind]

@@ -50,13 +50,13 @@ function updateLabels() {
 map.on("zoomend", updateLabels);
 updateLabels();
 
-// ピンの見た目：顔マークがなければミントの点、あればいちばん多い顔（数が多いほど大きい）
+// ピンの見た目：顔マークがなければミントの無表情の顔、あればいちばん多い顔（数が多いほど大きい）
 function hookIcon(h) {
   const top = topFace(reactions[h.id]);
-  const size = top ? faceSize(top.n) : 16;
+  const size = top ? faceSize(top.n) : 20;
   const mark = top
     ? `<span class="hook-face" style="opacity:${faceOpacity(top.n)}">${faceSvg(top.kind)}</span>`
-    : `<span class="hook-dot"></span>`;
+    : `<span class="hook-face">${faceSvg("blank")}</span>`;
   return L.divIcon({
     className: "hook-icon",
     html: `${mark}<span class="hook-label" style="bottom:${size + 2}px">${esc(h.name)}</span>`,

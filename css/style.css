@@ -316,13 +316,6 @@ button, input, textarea {
 
 /* マーカー */
 .hook-icon { background: none; border: none; }
-.hook-dot {
-  position: absolute;
-  inset: 0;
-  background: var(--mint);
-  border: var(--line);
-  border-radius: 50%;
-}
 .hook-label {
   display: none;
   position: absolute;
@@ -410,7 +403,7 @@ button, input, textarea {
 .face-count { font-size: 0.95rem; font-weight: 900; line-height: 1.1; color: var(--ink); }
 .face-count.is-zero { color: #bbb; }
 .face-btn.just svg { animation: face-pop 0.45s ease-out; }
-.hook-icon.just .hook-face, .hook-icon.just .hook-dot { animation: face-pop 0.6s ease-out; }
+.hook-icon.just .hook-face { animation: face-pop 0.6s ease-out; }
 @keyframes face-pop {
   0% { transform: scale(1); }
   35% { transform: scale(1.45) rotate(-8deg); }

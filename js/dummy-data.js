@@ -24,6 +24,7 @@ export function createDummyData() {
     { name: "まぶしすぎる壁", lat: 35.6125, lng: 139.6331, created_at: at(-8, 11, 15) },
     { name: "パン屋の引力", lat: 35.6079, lng: 139.6293, created_at: at(-4, 7, 50) },
     { name: "段差の名所", lat: 35.6136, lng: 139.6290, created_at: at(-20, 13, 0) },
+    { name: "ぬっと出る角", meaning: "塀で見通しが悪く、角の向こうから人や自転車がぬっと出てくる", lat: 35.6112, lng: 139.6475, created_at: at(-7, 16, 25) },
     { name: "川の匂いゾーン", lat: 35.6052, lng: 139.6332, created_at: at(-9, 17, 5) },
     // 渋谷
     { name: "人の滝", lat: 35.6595, lng: 139.7005, created_at: at(-15, 18, 30) },
@@ -122,6 +123,7 @@ export function createDummyData() {
   react("ひとりごとを言う坂", "fushigi", 2, 3);
   react("段差の名所", "hiyatto", 1, 9);
   react("段差の名所", "fushigi", 1, 8);
+  react("ぬっと出る角", "hiyatto", 14, 2);
 
   return { hooks, events, reactions };
 }
