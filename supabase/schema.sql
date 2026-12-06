@@ -97,5 +97,55 @@ drop policy if exists "誰でも追加できる" on public.event_reports;
 create policy "誰でも読める"     on public.event_reports for select to anon, authenticated using (true);
 create policy "誰でも追加できる" on public.event_reports for insert to anon, authenticated with check (true);
 
+-- ---------- 顔マーク（1つのHOOKに、ブラウザごとに1つ） ----------
+create table if not exists public.hook_reactions (
+  hook_id    uuid not null references public.hooks(id) on delete cascade,
+  client_id  uuid not null,
+  kind       text not null check (kind in ('omoshiroi', 'hokkori', 'fushigi', 'hiyatto')),
+  updated_at timestamptz not null default now(),
+  primary key (hook_id, client_id)
+);
+
+-- 表は直接さわらせない（client_id を見せない・勝手に消させない）。下の関数からだけ使う
+revoke all on public.hook_reactions from anon, authenticated;
+alter table public.hook_reactions enable row level security;
+
+-- 付ける・付け替える・取り消す（p_kind が null なら取り消し）
+create or replace function public.set_reaction(p_hook_id uuid, p_client_id uuid, p_kind text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if p_kind is null then
+    delete from public.hook_reactions where hook_id = p_hook_id and client_id = p_client_id;
+  else
+    insert into public.hook_reactions (hook_id, client_id, kind)
+    values (p_hook_id, p_client_id, p_kind)
+    on conflict (hook_id, client_id)
+    do update set kind = excluded.kind, updated_at = now();
+  end if;
+end;
+$$;
+
+-- HOOKごと・顔ごとの集計だけを返す（数は画面に出さず、ピンの見た目を決めるのに使う）
+create or replace function public.reaction_counts()
+returns table (hook_id uuid, kind text, n integer, last_at timestamptz)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select r.hook_id, r.kind, count(*)::integer, max(r.updated_at)
+  from public.hook_reactions r
+  group by r.hook_id, r.kind;
+$$;
+
+revoke all on function public.set_reaction(uuid, uuid, text) from public;
+revoke all on function public.reaction_counts() from public;
+grant execute on function public.set_reaction(uuid, uuid, text) to anon, authenticated;
+grant execute on function public.reaction_counts() to anon, authenticated;
+
 -- 列を追加・変更したことを、Supabase の API にすぐ反映させる
 notify pgrst, 'reload schema';

@@ -107,5 +107,21 @@ export function createDummyData() {
     },
   ].map((e) => ({ id: id(), created_at: at(-20, 12), ...e }));
 
-  return { hooks, events };
+  // 顔マーク（大きさの段階が分かるよう、数をばらつかせる）
+  const byName = (name) => hooks.find((h) => h.name === name).id;
+  const reactions = [];
+  const react = (name, kind, count, daysAgo) => {
+    for (let i = 0; i < count; i++) {
+      reactions.push({ hook_id: byName(name), client_id: `demo-client-${reactions.length}`, kind, updated_at: at(-daysAgo, 12, i) });
+    }
+  };
+  react("カレー時空", "omoshiroi", 12, 2);
+  react("カレー時空", "hokkori", 3, 1);
+  react("崖っぷち歩道", "hiyatto", 7, 4);
+  react("猫の集会所", "hokkori", 4, 1);
+  react("ひとりごとを言う坂", "fushigi", 2, 3);
+  react("段差の名所", "hiyatto", 1, 9);
+  react("段差の名所", "fushigi", 1, 8);
+
+  return { hooks, events, reactions };
 }

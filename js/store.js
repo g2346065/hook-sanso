@@ -51,6 +51,64 @@ function assertPast(startsAt, message) {
   if (Date.parse(startsAt) > Date.now()) throw new Error(message);
 }
 
+// ---------- 顔マーク ----------
+export const REACTION_KINDS = ["omoshiroi", "hokkori", "fushigi", "hiyatto"];
+
+function cleanKind(kind) {
+  if (kind == null) return null;
+  if (!REACTION_KINDS.includes(kind)) throw new Error("顔の種類が正しくありません");
+  return kind;
+}
+
+// ブラウザごとの見分け用ID（ログインがないので、これで「1人1つ」を見分ける）
+const CLIENT_KEY = "hook-sanso-client-id";
+const MINE_KEY = "hook-sanso-my-reactions";
+
+function uuid() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
+function clientId() {
+  let id = localStorage.getItem(CLIENT_KEY);
+  if (!id) {
+    id = uuid();
+    localStorage.setItem(CLIENT_KEY, id);
+  }
+  return id;
+}
+
+// 自分が付けた顔 { hookId: kind }
+export function myReactions() {
+  try {
+    return JSON.parse(localStorage.getItem(MINE_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveMine(hookId, kind) {
+  const mine = myReactions();
+  if (kind) mine[hookId] = kind;
+  else delete mine[hookId];
+  localStorage.setItem(MINE_KEY, JSON.stringify(mine));
+}
+
+// 集計 [{ hook_id, kind, n, last_at }] を { hookId: { kind: { n, last } } } にまとめる
+function toSummary(rows) {
+  const out = {};
+  for (const r of rows) {
+    (out[r.hook_id] ||= {})[r.kind] = { n: Number(r.n), last: r.last_at };
+  }
+  return out;
+}
+
+const REACT_FAILED = "付けられませんでした。時間をおいてもう一度お試しください。";
+
 // =========================================================
 // デモモード
 // =========================================================
@@ -117,6 +175,23 @@ const demo = {
     data.events.push(ev);
     save(data);
     return ev;
+  },
+  async listReactions() {
+    const counts = {};
+    for (const r of load().reactions || []) {
+      const key = `${r.hook_id}\n${r.kind}`;
+      const c = (counts[key] ||= { hook_id: r.hook_id, kind: r.kind, n: 0, last_at: r.updated_at });
+      c.n += 1;
+      if (r.updated_at > c.last_at) c.last_at = r.updated_at;
+    }
+    return toSummary(Object.values(counts));
+  },
+  async setReaction(hookId, kind) {
+    const data = load();
+    const me = clientId();
+    data.reactions = (data.reactions || []).filter((r) => !(r.hook_id === hookId && r.client_id === me));
+    if (kind) data.reactions.push({ hook_id: hookId, client_id: me, kind, updated_at: now() });
+    save(data);
   },
 };
 
@@ -200,6 +275,21 @@ const remote = {
     if (res.error) fail(res.error, POST_FAILED);
     return fetchEvent(sb, data.id);
   },
+  async listReactions() {
+    const sb = await client();
+    const { data, error } = await sb.rpc("reaction_counts");
+    // 顔マークが読めなくても地図は使えるようにする（SQLを入れる前など）
+    if (error) {
+      console.warn("顔マークを読み込めませんでした", error);
+      return {};
+    }
+    return toSummary(data);
+  },
+  async setReaction(hookId, kind) {
+    const sb = await client();
+    const { error } = await sb.rpc("set_reaction", { p_hook_id: hookId, p_client_id: clientId(), p_kind: kind });
+    if (error) fail(error, REACT_FAILED);
+  },
 };
 
 // =========================================================
@@ -210,8 +300,17 @@ export const listEvents = () => impl.listEvents();
 export const addEvent = (e) => impl.addEvent(e);
 export const addReport = (id, r) => impl.addReport(id, r);
 export const addEventWithReport = (e, r) => impl.addEventWithReport(e, r);
+export const listReactions = () => impl.listReactions();
+
+// 顔マークを付ける・付け替える・取り消す（kind が null なら取り消し）
+export async function setReaction(hookId, kind) {
+  const k = cleanKind(kind);
+  await impl.setReaction(hookId, k);
+  saveMine(hookId, k);
+}
 
 // デモデータを最初の状態に戻す（ブラウザのコンソールから hookSansoReset() で実行）
 export function resetDemo() {
   localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(MINE_KEY);
 }

@@ -5,6 +5,7 @@ import {
   toast, openDialog, closeDialog,
 } from "./ui.js";
 import { renderBand } from "./band.js";
+import { FACES, FACE_ORDER, faceSvg, topFace, faceSize, faceOpacity } from "./faces.js";
 
 const LABEL_ZOOM = 15;      // これ以上拡大すると名前の吹き出しが出る
 const MIN_PLACE_ZOOM = 13;  // 場所を決めるのに必要な拡大率
@@ -18,6 +19,7 @@ const meaningInput = $("hookMeaning");
 
 let hooks = [];
 let events = [];
+let reactions = {}; // { hookId: { kind: { n, last } } }
 const eventMarkers = new Map();
 const hookMarkers = new Map();
 
@@ -48,21 +50,78 @@ function updateLabels() {
 map.on("zoomend", updateLabels);
 updateLabels();
 
-function hookMarker(h) {
-  const icon = L.divIcon({
+// ピンの見た目：顔マークがなければミントの点、あればいちばん多い顔（数が多いほど大きい）
+function hookIcon(h) {
+  const top = topFace(reactions[h.id]);
+  const size = top ? faceSize(top.n) : 16;
+  const mark = top
+    ? `<span class="hook-face" style="opacity:${faceOpacity(top.n)}">${faceSvg(top.kind)}</span>`
+    : `<span class="hook-dot"></span>`;
+  return L.divIcon({
     className: "hook-icon",
-    html: `<span class="hook-dot"></span><span class="hook-label">${esc(h.name)}</span>`,
-    iconSize: [16, 16],
-    iconAnchor: [8, 8],
-    popupAnchor: [0, -12],
+    html: `${mark}<span class="hook-label" style="bottom:${size + 2}px">${esc(h.name)}</span>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+    popupAnchor: [0, -(size / 2 + 4)],
   });
-  return L.marker([h.lat, h.lng], { icon, title: h.name, alt: h.name })
-    .bindPopup(
-      `<div class="popup-name">「${esc(h.name)}」</div>`
-      + (h.meaning ? `<p class="popup-meaning">${esc(h.meaning)}</p>` : "")
-      + `<div class="popup-date">${fmtFull(h.created_at)}</div>`,
-    );
 }
+
+function facesHtml(h) {
+  const mine = store.myReactions()[h.id];
+  const counts = reactions[h.id] || {};
+  const buttons = FACE_ORDER.map((kind) => {
+    const on = mine === kind;
+    const n = counts[kind]?.n || 0;
+    return `<button type="button" class="face-btn" data-hook="${esc(h.id)}" data-kind="${kind}"
+      aria-pressed="${on}" aria-label="「${FACES[kind].label}」を付ける（いま${n}人）">
+      ${faceSvg(kind, { colored: on })}<span>${FACES[kind].label}</span>
+      <span class="face-count${n ? "" : " is-zero"}">${n}</span></button>`;
+  }).join("");
+  return `<div class="faces" role="group" aria-label="顔マーク">${buttons}</div>`;
+}
+
+function hookPopup(h) {
+  return `<div class="popup-name">「${esc(h.name)}」</div>`
+    + (h.meaning ? `<p class="popup-meaning">${esc(h.meaning)}</p>` : "")
+    + `<div class="popup-date">${fmtFull(h.created_at)}</div>`
+    + facesHtml(h);
+}
+
+function hookMarker(h) {
+  return L.marker([h.lat, h.lng], { icon: hookIcon(h), title: h.name, alt: h.name })
+    .bindPopup(() => hookPopup(h), { maxWidth: 340, autoPanPaddingTopLeft: [20, 160], autoPanPaddingBottomRight: [20, 110] });
+}
+
+// 顔マークを押したとき（同じ顔をもう一度押すと取り消し）
+let reacting = false;
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest(".face-btn");
+  if (!btn || reacting) return;
+  const hookId = btn.dataset.hook;
+  const h = hooks.find((x) => x.id === hookId);
+  if (!h) return;
+  const kind = store.myReactions()[hookId] === btn.dataset.kind ? null : btn.dataset.kind;
+  reacting = true;
+  try {
+    await store.setReaction(hookId, kind);
+    reactions = await store.listReactions();
+    const m = hookMarkers.get(hookId);
+    if (m) {
+      m.setIcon(hookIcon(h));
+      m.setPopupContent(() => hookPopup(h));
+      hookLayer.refreshClusters(m);
+      // 押したことが分かるように、押した顔とピンをぴょこんと動かす
+      const pressed = m.getPopup()?.getElement()?.querySelector(`.face-btn[data-kind="${btn.dataset.kind}"]`);
+      pressed?.classList.add("just");
+      m.getElement()?.classList.add("just");
+    }
+    toast(kind ? `「${FACES[kind].label}」を付けたよ` : "取り消したよ");
+  } catch (err) {
+    toast(err.message || "付けられませんでした。時間をおいてもう一度お試しください。");
+  } finally {
+    reacting = false;
+  }
+});
 
 function eventMarker(ev) {
   const icon = L.divIcon({
@@ -77,7 +136,7 @@ function eventMarker(ev) {
 
 async function refresh() {
   try {
-    [hooks, events] = await Promise.all([store.listHooks(), store.listEvents()]);
+    [hooks, events, reactions] = await Promise.all([store.listHooks(), store.listEvents(), store.listReactions()]);
   } catch (err) {
     toast(err.message || "読み込みに失敗しました");
     return;
