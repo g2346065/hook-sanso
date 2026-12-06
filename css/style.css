@@ -4,6 +4,8 @@
   --mint-dark: #7fa8a3;
   --mint-light: #e3f4f2;
   --yellow: #fbefa6;
+  --coral: #f6b8a8;
+  --coral-light: #fdeae4;
   --gray: #cccccc;
   --ink: #333333;
   --white: #ffffff;
@@ -50,6 +52,7 @@ button, input, textarea {
 .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .btn-mint { background: var(--mint); }
 .btn-yellow { background: var(--yellow); }
+.btn-coral { background: var(--coral); }
 .btn-ghost { box-shadow: none; border-color: transparent; text-decoration: underline; }
 .btn-ghost:hover, .btn-ghost:active { box-shadow: none; transform: none; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -225,6 +228,7 @@ button, input, textarea {
 }
 .map-filter button + button { border-left: 2px solid var(--ink); }
 .map-filter button[aria-pressed="true"] { background: var(--mint); }
+.map-filter button[data-filter="osettai"][aria-pressed="true"] { background: var(--coral); }
 
 .map-locate {
   right: 12px;
@@ -238,15 +242,20 @@ button, input, textarea {
   font-size: 1.2rem;
   box-shadow: 3px 3px 0 var(--ink);
 }
-.map-tweet {
+.map-actions {
   left: 50%;
   bottom: 24px;
   transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.map-tweet {
   font-size: 1.1rem;
   padding: 0.6em 1.8em;
 }
-.map-tweet:hover { transform: translate(calc(-50% - 1px), -1px); }
-.map-tweet:active { transform: translate(calc(-50% + 2px), 2px); }
+.map-osettai-add { padding: 0.55em 1.1em; }
 
 .demo-badge {
   left: 12px;
@@ -283,10 +292,11 @@ button, input, textarea {
   animation: bob 1s ease-in-out infinite alternate;
 }
 .center-pin.is-event::before { background: var(--yellow); }
+.center-pin.is-osettai::before { background: var(--coral); }
 @keyframes bob { to { translate: 0 -5px; } }
 
 .map-wrap.placing .center-pin { display: block; }
-.map-wrap.placing .map-tweet,
+.map-wrap.placing .map-actions,
 .map-wrap.placing .map-locate,
 .map-wrap.placing .demo-badge { display: none; }
 
@@ -371,6 +381,30 @@ button, input, textarea {
   font-weight: 900;
   box-shadow: 3px 3px 0 var(--ink);
 }
+
+.cluster-icon.osettai-cluster { background: var(--coral); }
+
+/* お接待のピン：コーラルの丸に湯のみ */
+.osettai-icon { background: none; border: none; }
+.osettai-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--coral);
+  border: var(--line);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.osettai-mark svg { width: 70%; height: 70%; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.osettai-icon .hook-label { box-shadow: 3px 3px 0 var(--coral); }
+
+.popup-kicker { display: inline-block; margin-bottom: 0.2rem; padding: 0 0.6em; border: 2px solid var(--ink); border-radius: 999px; background: var(--coral); font-size: 0.75rem; font-weight: 700; }
+.popup-content { margin: 0.3em 0 0.4em; font-size: 0.9rem; line-height: 1.5; }
+.popup-hours { font-size: 0.85rem; }
+.popup-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-top: 0.6rem; padding-top: 0.5rem; border-top: 2px dashed var(--coral); }
+.osettai-del { padding: 0; border: none; background: none; color: #777; font: inherit; font-size: 0.8rem; text-decoration: underline; cursor: pointer; }
+.osettai-del:hover { color: var(--ink); }
 
 .leaflet-popup-content { font-family: var(--font); }
 .popup-name { font-size: 1.1rem; font-weight: 900; }
@@ -736,6 +770,8 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
   .map-search { left: 12px; top: 56px; width: calc(100% - 24px); }
   .leaflet-top.leaflet-left { top: 100px; }
   .map-filter { left: 12px; right: auto; }
+  .map-tweet { font-size: 1rem; padding: 0.6em 1.3em; }
+  .map-osettai-add { font-size: 0.9rem; padding: 0.55em 0.9em; }
   .band-head { flex-direction: column; align-items: flex-start; }
   .event-card { width: 190px; }
 }

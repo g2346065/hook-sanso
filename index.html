@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="css/style.css?v=30">
+  <link rel="stylesheet" href="css/style.css?v=31">
 </head>
 <body>
   <header class="site-header">
@@ -52,10 +52,14 @@
         <button type="button" data-filter="all" aria-pressed="true">すべて</button>
         <button type="button" data-filter="hooks" aria-pressed="false">シェア</button>
         <button type="button" data-filter="events" aria-pressed="false">イベント</button>
+        <button type="button" data-filter="osettai" aria-pressed="false">お接待</button>
       </div>
 
       <button type="button" class="map-ui map-locate" id="locateBtn" title="現在地へ" aria-label="現在地へ">◎</button>
-      <button type="button" class="map-ui btn btn-mint map-tweet" id="tweetBtn">シェアする</button>
+      <div class="map-ui map-actions">
+        <button type="button" class="btn btn-mint map-tweet" id="tweetBtn">シェアする</button>
+        <button type="button" class="btn btn-coral map-osettai-add" id="osettaiAddBtn">お接待を登録</button>
+      </div>
       <div class="map-ui demo-badge" id="demoBadge" hidden>デモモード（ダミーデータ）</div>
 
       <div class="center-pin" id="centerPin" aria-hidden="true"></div>

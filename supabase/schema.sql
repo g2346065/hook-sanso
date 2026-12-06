@@ -147,5 +147,31 @@ revoke all on function public.reaction_counts() from public;
 grant execute on function public.set_reaction(uuid, uuid, text) to anon, authenticated;
 grant execute on function public.reaction_counts() to anon, authenticated;
 
+-- ---------- お接待（実際に現場で支援してくれるお店など） ----------
+create table if not exists public.osettai (
+  id         uuid primary key default gen_random_uuid(),
+  name       text not null check (char_length(btrim(name)) between 1 and 40),
+  content    text not null check (char_length(btrim(content)) between 1 and 200),
+  hours      text not null default '' check (char_length(hours) <= 60),
+  url        text not null default '' check (url = '' or (url ~ '^https?://' and char_length(url) <= 300)),
+  lat        double precision not null check (lat between -90 and 90),
+  lng        double precision not null check (lng between -180 and 180),
+  created_at timestamptz not null default now()
+);
+create index if not exists osettai_latlng_idx on public.osettai (lat, lng);
+
+-- 誰でも「読む」「追加する」「削除する」ができる（お店が閉まったときなどに、周りの人も消せるように）。更新はできない
+revoke all on public.osettai from anon, authenticated;
+grant select, delete on public.osettai to anon, authenticated;
+grant insert (name, content, hours, url, lat, lng) on public.osettai to anon, authenticated;
+
+alter table public.osettai enable row level security;
+drop policy if exists "誰でも読める" on public.osettai;
+drop policy if exists "誰でも追加できる" on public.osettai;
+drop policy if exists "誰でも削除できる" on public.osettai;
+create policy "誰でも読める"     on public.osettai for select to anon, authenticated using (true);
+create policy "誰でも追加できる" on public.osettai for insert to anon, authenticated with check (true);
+create policy "誰でも削除できる" on public.osettai for delete to anon, authenticated using (true);
+
 -- 列を追加・変更したことを、Supabase の API にすぐ反映させる
 notify pgrst, 'reload schema';

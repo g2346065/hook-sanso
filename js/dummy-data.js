@@ -125,5 +125,13 @@ export function createDummyData() {
   react("段差の名所", "fushigi", 1, 8);
   react("ぬっと出る角", "hiyatto", 14, 2);
 
-  return { hooks, events, reactions };
+  // お接待（実際に現場で支援してくれるお店など）
+  const osettai = [
+    { name: "喫茶さんぽ", content: "走っている人に麦茶を一杯どうぞ。トイレも使ってください。", hours: "平日 10時〜17時", url: "", lat: 35.6081, lng: 139.6497, created_at: at(-14, 11) },
+    { name: "等々力パン工房", content: "自転車を店の前に少しの間止めてOK。HOOK散走中と言ってくれたら、パンを1つおまけします。", hours: "7時〜18時（月曜休み）", url: "", lat: 35.6098, lng: 139.6470, created_at: at(-9, 9) },
+    { name: "上野毛商店会", content: "加盟店でHOOK散走のチラシを見せると、商店会ポイントを10ポイント加算します。", hours: "", url: "", lat: 35.6122, lng: 139.6395, created_at: at(-6, 15) },
+    { name: "多摩川ベンチ茶屋", content: "ベンチでひと休みしていってください。空気入れも貸します。", hours: "土日 9時〜16時", url: "", lat: 35.6060, lng: 139.6340, created_at: at(-3, 10) },
+  ].map((o) => ({ id: id(), ...o }));
+
+  return { hooks, events, reactions, osettai };
 }

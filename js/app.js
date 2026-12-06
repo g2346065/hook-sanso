@@ -20,8 +20,10 @@ const meaningInput = $("hookMeaning");
 let hooks = [];
 let events = [];
 let reactions = {}; // { hookId: { kind: { n, last } } }
+let osettai = [];
 const eventMarkers = new Map();
 const hookMarkers = new Map();
+const osettaiMarkers = new Map();
 
 // ---------- 地図 ----------
 const map = L.map("map", { worldCopyJump: true, minZoom: 2, zoomControl: true }).setView([20, 0], 2);
@@ -41,8 +43,20 @@ const hookLayer = L.markerClusterGroup({
   },
 });
 const eventLayer = L.featureGroup();
+// お接待：最初から地図に出す
+const osettaiLayer = L.markerClusterGroup({
+  maxClusterRadius: 50,
+  disableClusteringAtZoom: LABEL_ZOOM,
+  showCoverageOnHover: false,
+  iconCreateFunction(cluster) {
+    const n = cluster.getChildCount();
+    const size = n < 10 ? 34 : n < 100 ? 42 : 50;
+    return L.divIcon({ html: String(n), className: "cluster-icon osettai-cluster", iconSize: [size, size] });
+  },
+});
 hookLayer.addTo(map);
 eventLayer.addTo(map);
+osettaiLayer.addTo(map);
 
 function updateLabels() {
   $("map").classList.toggle("labels-on", map.getZoom() >= LABEL_ZOOM);
@@ -134,9 +148,89 @@ function eventMarker(ev) {
     .on("click", () => openEventDetail(ev.id));
 }
 
+// ---------- お接待 ----------
+const CUP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H15.5"/><path d="M8.5 3.5c-.8 1 .8 2 0 3"/><path d="M12 3.5c-.8 1 .8 2 0 3"/></svg>';
+const OSETTAI_SIZE = 28;
+
+function osettaiIcon(o) {
+  return L.divIcon({
+    className: "osettai-icon",
+    html: `<span class="osettai-mark">${CUP_SVG}</span><span class="hook-label" style="bottom:${OSETTAI_SIZE + 2}px">${esc(o.name)}</span>`,
+    iconSize: [OSETTAI_SIZE, OSETTAI_SIZE],
+    iconAnchor: [OSETTAI_SIZE / 2, OSETTAI_SIZE / 2],
+    popupAnchor: [0, -(OSETTAI_SIZE / 2 + 4)],
+  });
+}
+
+function osettaiPopup(o) {
+  return `<span class="popup-kicker">お接待</span>`
+    + `<div class="popup-name">${esc(o.name)}</div>`
+    + `<p class="popup-content">${esc(o.content)}</p>`
+    + (o.hours ? `<div class="popup-hours">やっている日・時間：${esc(o.hours)}</div>` : "")
+    + (o.url ? `<div><a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">詳しい情報 ↗</a></div>` : "")
+    + `<div class="popup-foot"><span class="popup-date">登録：${fmtFull(o.created_at)}</span>`
+    + `<button type="button" class="osettai-del" data-osettai="${esc(o.id)}">削除する</button></div>`;
+}
+
+function osettaiMarker(o) {
+  return L.marker([o.lat, o.lng], { icon: osettaiIcon(o), title: o.name, alt: o.name, zIndexOffset: 300 })
+    .bindPopup(() => osettaiPopup(o), { maxWidth: 300, autoPanPaddingTopLeft: [20, 160], autoPanPaddingBottomRight: [20, 110] });
+}
+
+$("osettaiAddBtn").addEventListener("click", () => startPlacing("osettai"));
+
+// 削除（誰でも消せる。確認してから）
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".osettai-del");
+  if (!btn) return;
+  const o = osettai.find((x) => x.id === btn.dataset.osettai);
+  if (!o) return;
+  const body = openDialog(`
+    <h2>このお接待を地図から消しますか？</h2>
+    <p>「${esc(o.name)}」を地図から消します。消したものは元に戻せません。</p>
+    <p class="form-error" id="formError" role="alert"></p>
+    <div class="form-actions">
+      <button type="button" class="btn btn-ghost" data-action="close-dialog">やめる</button>
+      <button type="button" class="btn btn-coral" id="confirmDelete">消す</button>
+    </div>`);
+  body.querySelector("#confirmDelete").addEventListener("click", async (ev) => {
+    ev.currentTarget.disabled = true;
+    try {
+      await store.deleteOsettai(o.id);
+      map.closePopup();
+      closeDialog();
+      await refresh();
+      toast("消しました");
+    } catch (ex) {
+      body.querySelector("#formError").textContent = ex.message || "消せませんでした。時間をおいてもう一度お試しください。";
+      ev.currentTarget.disabled = false;
+    }
+  });
+});
+
+function openOsettaiForm(pos) {
+  const inner = [
+    field({ name: "name", label: "お店・団体の名前", placeholder: "例：喫茶さんぽ", required: true, attrs: 'maxlength="40"' }),
+    field({ name: "content", label: "お接待の内容", type: "textarea", required: true, placeholder: "例：走っている人に麦茶を一杯どうぞ。トイレも使ってください。", attrs: 'maxlength="200"' }),
+    field({ name: "hours", label: "やっている日・時間", placeholder: "例：平日 10時〜17時", attrs: 'maxlength="60"' }),
+    field({ name: "url", label: "詳しい情報のURL", type: "url", placeholder: "https://", attrs: 'maxlength="300"' }),
+  ].join("");
+  const body = openDialog(formShell("お接待を登録", inner, "登録する"));
+  handleForm(body, async (v) => {
+    const item = await store.addOsettai({ ...v, lat: pos.lat, lng: pos.lng });
+    closeDialog();
+    await refresh();
+    toast("登録しました！");
+    const m = osettaiMarkers.get(item.id);
+    if (m) osettaiLayer.zoomToShowLayer(m, () => m.openPopup());
+  });
+}
+
 async function refresh() {
   try {
-    [hooks, events, reactions] = await Promise.all([store.listHooks(), store.listEvents(), store.listReactions()]);
+    [hooks, events, reactions, osettai] = await Promise.all([
+      store.listHooks(), store.listEvents(), store.listReactions(), store.listOsettai(),
+    ]);
   } catch (err) {
     toast(err.message || "読み込みに失敗しました");
     return;
@@ -154,6 +248,13 @@ async function refresh() {
     const m = eventMarker(ev).addTo(eventLayer);
     eventMarkers.set(ev.id, m);
   }
+  osettaiLayer.clearLayers();
+  osettaiMarkers.clear();
+  osettaiLayer.addLayers(osettai.map((o) => {
+    const m = osettaiMarker(o);
+    osettaiMarkers.set(o.id, m);
+    return m;
+  }));
   updateBand(true);
 }
 
@@ -164,8 +265,9 @@ $("filter").addEventListener("click", (e) => {
   const f = btn.dataset.filter;
   for (const b of $("filter").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === btn));
   const show = (layer, on) => (on ? map.addLayer(layer) : map.removeLayer(layer));
-  show(hookLayer, f !== "events");
-  show(eventLayer, f !== "hooks");
+  show(hookLayer, f === "all" || f === "hooks");
+  show(eventLayer, f === "all" || f === "events");
+  show(osettaiLayer, f === "all" || f === "osettai");
 });
 
 // ---------- 地名検索（Nominatim） ----------
@@ -213,15 +315,17 @@ const PLACE_TEXT = {
   hook: "地図を動かして、ピンを気づいた場所に合わせてください",
   event: "地図を動かして、ピンを集合場所に合わせてください",
   report: "地図を動かして、ピンをやった場所に合わせてください",
+  osettai: "地図を動かして、ピンをお店の場所に合わせてください",
 };
-let placing = null; // "hook" | "event" | "report"
+let placing = null; // "hook" | "event" | "report" | "osettai"
 let reportTarget = null;
 
 async function startPlacing(mode) {
   closeDialog();
   placing = mode;
   wrap.classList.add("placing");
-  $("centerPin").classList.toggle("is-event", mode !== "hook");
+  $("centerPin").classList.toggle("is-event", mode === "event" || mode === "report");
+  $("centerPin").classList.toggle("is-osettai", mode === "osettai");
   placeSheet.querySelector("p").textContent = PLACE_TEXT[mode];
   nameSheet.classList.remove("open");
   placeSheet.classList.add("open");
@@ -261,6 +365,9 @@ function confirmPlace() {
   } else if (placing === "report") {
     endPlacing();
     openReportOnlyForm(pos);
+  } else if (placing === "osettai") {
+    endPlacing();
+    openOsettaiForm(pos);
   }
 }
 

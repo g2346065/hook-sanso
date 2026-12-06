@@ -47,6 +47,21 @@ function cleanReport(r) {
   return { method, issues, participants: p };
 }
 
+function cleanOsettai(o) {
+  const name = cleanText(o.name, 40);
+  const content = cleanText(o.content, 200);
+  if (!name) throw new Error("お店・団体の名前を入力してください");
+  if (!content) throw new Error("お接待の内容を入力してください");
+  return {
+    name,
+    content,
+    hours: cleanText(o.hours, 60),
+    url: /^https?:\/\//.test(o.url || "") ? cleanText(o.url, 300) : "",
+    lat: o.lat,
+    lng: o.lng,
+  };
+}
+
 function assertPast(startsAt, message) {
   if (Date.parse(startsAt) > Date.now()) throw new Error(message);
 }
@@ -117,7 +132,14 @@ const STORAGE_KEY = "hook-sanso-demo-v1";
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (saved && Array.isArray(saved.hooks) && Array.isArray(saved.events)) return saved;
+    if (saved && Array.isArray(saved.hooks) && Array.isArray(saved.events)) {
+      // お接待は後から追加したので、前のデモデータにはダミーのお接待を足す
+      if (!Array.isArray(saved.osettai)) {
+        saved.osettai = createDummyData().osettai;
+        save(saved);
+      }
+      return saved;
+    }
   } catch {
     /* 壊れていたら作り直す */
   }
@@ -193,6 +215,21 @@ const demo = {
     if (kind) data.reactions.push({ hook_id: hookId, client_id: me, kind, updated_at: now() });
     save(data);
   },
+  async listOsettai() {
+    return load().osettai;
+  },
+  async addOsettai(o) {
+    const data = load();
+    const item = { id: newId(), ...cleanOsettai(o), created_at: now() };
+    data.osettai.push(item);
+    save(data);
+    return item;
+  },
+  async deleteOsettai(id) {
+    const data = load();
+    data.osettai = data.osettai.filter((x) => x.id !== id);
+    save(data);
+  },
 };
 
 // =========================================================
@@ -218,7 +255,8 @@ function fail(error, fallback) {
 }
 
 const POST_FAILED = "投稿できませんでした。時間をおいてもう一度お試しください。";
-const EVENT_COLUMNS = "id,title,starts_at,ends_at,place_name,description,organizer,url,lat,lng,created_at,event_reports(method,participants,issues,created_at)";
+const OSETTAI_COLUMNS = "id,name,content,hours,url,lat,lng,created_at";
+const EVENT_COLUMNS ="id,title,starts_at,ends_at,place_name,description,organizer,url,lat,lng,created_at,event_reports(method,participants,issues,created_at)";
 
 function toEvent(row) {
   const r = Array.isArray(row.event_reports) ? row.event_reports[0] : row.event_reports;
@@ -290,6 +328,27 @@ const remote = {
     const { error } = await sb.rpc("set_reaction", { p_hook_id: hookId, p_client_id: clientId(), p_kind: kind });
     if (error) fail(error, REACT_FAILED);
   },
+  async listOsettai() {
+    const sb = await client();
+    const { data, error } = await sb.from("osettai").select(OSETTAI_COLUMNS).order("created_at");
+    // お接待が読めなくても地図は使えるようにする（SQLを入れる前など）
+    if (error) {
+      console.warn("お接待を読み込めませんでした", error);
+      return [];
+    }
+    return data;
+  },
+  async addOsettai(o) {
+    const sb = await client();
+    const { data, error } = await sb.from("osettai").insert(cleanOsettai(o)).select(OSETTAI_COLUMNS).single();
+    if (error) fail(error, POST_FAILED);
+    return data;
+  },
+  async deleteOsettai(id) {
+    const sb = await client();
+    const { error } = await sb.from("osettai").delete().eq("id", id);
+    if (error) fail(error, "消せませんでした。時間をおいてもう一度お試しください。");
+  },
 };
 
 // =========================================================
@@ -301,6 +360,9 @@ export const addEvent = (e) => impl.addEvent(e);
 export const addReport = (id, r) => impl.addReport(id, r);
 export const addEventWithReport = (e, r) => impl.addEventWithReport(e, r);
 export const listReactions = () => impl.listReactions();
+export const listOsettai = () => impl.listOsettai();
+export const addOsettai = (o) => impl.addOsettai(o);
+export const deleteOsettai = (id) => impl.deleteOsettai(id);
 
 // 顔マークを付ける・付け替える・取り消す（kind が null なら取り消し）
 export async function setReaction(hookId, kind) {
