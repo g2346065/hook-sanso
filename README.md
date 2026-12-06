@@ -10,6 +10,8 @@
 ## 構成
 - `index.html`：トップ（コンセプト＋地図＋イベントの帯）
 - `about.html`：HOOK散走とは
+- `start.html`：はじめよう
+- `support.html`：サポートする（応援したいお店・地域の人向け）
 - `css/` `js/` `img/`：見た目・動き・画像
 - `supabase/`：データベース作成用SQLと準備手順
 - `SPEC.md`：仕様書 ／ `COPY.md`：画面の文言 ／ `about_draft.md`：サイトの文章
