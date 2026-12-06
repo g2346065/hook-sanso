@@ -129,7 +129,7 @@ begin
 end;
 $$;
 
--- HOOKごと・顔ごとの集計だけを返す（数は画面に出さず、ピンの見た目を決めるのに使う）
+-- HOOKごと・顔ごとの集計だけを返す（吹き出しの数と、ピンの見た目に使う）
 create or replace function public.reaction_counts()
 returns table (hook_id uuid, kind text, n integer, last_at timestamptz)
 language sql
