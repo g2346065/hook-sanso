@@ -539,6 +539,7 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
   background: linear-gradient(transparent 60%, var(--yellow) 60%);
 }
 .article p { margin: 0 0 1em; }
+.article .section-lead { margin: -0.3rem 0 1rem; font-size: 0.95rem; color: #555; }
 /* 2つ目の大見出し（h1と同じ見た目） */
 .article .page-title {
   display: block;
