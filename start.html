@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=17">
+  <link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
   <!-- アイコン（線画。関係図と同じスタイル） -->
@@ -16,9 +16,6 @@
     <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9.5 9h6l3 7.5"/><path d="M9.5 9l2.5 7.5L15.5 9"/><path d="M8 6.5h3"/><path d="M15.5 9l-1-3h2.5"/></symbol>
     <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M3 16a9 9 0 0 1 18 0z"/><path d="M12 7v9"/><path d="M7.5 9.5 9 16"/><path d="M16.5 9.5 15 16"/><path d="M5 16v2h14v-2"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
-    <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 2.5h4v3l1.5 2.5v12a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 8.5 20V8L10 5.5z"/><path d="M8.5 12h7"/></symbol>
-    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3.5"/><path d="M5 4h12l-2.5 4 2.5 4H5"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-hook" viewBox="0 0 24 24"><circle cx="15" cy="3.8" r="1.5"/><path d="M15 5.3v9.2a5 5 0 0 1-10 0V12"/><path d="M5 12l2.5 2.5"/></symbol>
     <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 11V3.5h7.5L21 14l-7.5 7.5z"/><circle cx="7.5" cy="8" r="1.5"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
@@ -41,82 +38,8 @@
   <main class="article start">
     <h1>さあ、あなたも始めよう</h1>
     <p class="start-lead">自転車で、ちょっと走って、「ん？」に名前をつけるだけ。<br>むずかしいことは、なにもありません。</p>
-    <!-- 2つの見せ方（最終的にどちらか1つに絞る） -->
-    <div class="hero-btns start-jump">
-      <a class="btn btn-yellow" href="#shiori">しおりで見る ↓</a>
-      <a class="btn btn-mint" href="#asobikata">あそびかたで見る ↓</a>
-    </div>
 
-    <!-- ===================== しおりで見る ===================== -->
-    <section class="shiori" id="shiori" aria-labelledby="shioriTitle">
-      <p class="view-label">しおりで見る</p>
-
-      <div class="shiori-cover">
-        <h2 id="shioriTitle" class="shiori-title">HOOK散走の<br>しおり</h2>
-        <img class="shiori-illust" src="img/illust.png" alt="" width="997" height="998" loading="lazy">
-        <dl class="shiori-fill">
-          <div><dt>なまえ</dt><dd>あなた</dd></div>
-          <div><dt>いきさき</dt><dd>いつもの街のとなりの道</dd></div>
-        </dl>
-      </div>
-
-      <h3 class="shiori-head">もちもの</h3>
-      <ul class="checklist">
-        <li><svg class="ico"><use href="#i-bike"/></svg><span>自転車<small>もっていなくても、借りればOK → 下の「<a href="#shiori-rent">自転車がなくても</a>」を見てね</small></span></li>
-        <li><svg class="ico"><use href="#i-helmet"/></svg><span>ヘルメット</span></li>
-        <li><svg class="ico"><use href="#i-phone"/></svg><span>スマホ<small>地図にシェアするなら</small></span></li>
-        <li><svg class="ico"><use href="#i-bottle"/></svg><span>のみもの</span></li>
-      </ul>
-
-      <h3 class="shiori-head">きょうのながれ</h3>
-      <ol class="timetable">
-        <li><span class="tt-num">1</span><svg class="ico"><use href="#i-flag"/></svg><div><strong>しゅっぱつ</strong>近所でOK。いつもの道を、1本だけ外れてみよう。</div></li>
-        <li><span class="tt-num">2</span><svg class="ico"><use href="#i-eye"/></svg><div><strong>ゆっくり走る</strong>目、耳、鼻、はだ。いつもより、まわりを感じながら。</div></li>
-        <li><span class="tt-num">3</span><svg class="ico"><use href="#i-hook"/></svg><div><strong>「ん？」と引っかかる（HOOK）</strong>いいこと、いやなこと、へんなこと。気になったら、安全な場所に止まろう。</div></li>
-        <li><span class="tt-num">4</span><svg class="ico"><use href="#i-tag"/></svg><div><strong>名前をつける</strong>自分の感覚で、自由に。例：「カレー時空」「朝の関所」</div></li>
-        <li><span class="tt-num">5</span><svg class="ico"><use href="#i-pin"/></svg><div><strong>地図でシェアする</strong>
-          <ol class="share-steps">
-            <li><a href="index.html">トップの地図</a>をひらく</li>
-            <li><span class="ui-btn ui-mint">シェアする</span> を押す</li>
-            <li>ピンを見つけた場所に合わせて <span class="ui-btn ui-mint">ここにする</span></li>
-            <li>名前を入れて <span class="ui-btn ui-mint">シェアする</span></li>
-          </ol>
-          <span class="share-done">→ 地図にあなたのHOOKがのります！</span></div></li>
-        <li><span class="tt-num">6</span><svg class="ico"><use href="#i-globe"/></svg><div><strong>ほかの人のHOOKを見る</strong>地図を動かすと、ほかの人がつけた名前が見られます。</div></li>
-      </ol>
-      <p class="note">※ 走りながらスマホを見るのは危険です。かならず止まってから書きこもう。</p>
-
-      <h3 class="shiori-head">地図があるからできること</h3>
-      <h4 class="sub-head">同じ場所、ちがう名前</h4>
-      <p>駅前の長い坂。見る人によって、こんなに名前がちがいます。<span class="ex-mark">例</span></p>
-      <ul class="same-place">
-        <li><span class="who">自転車で毎日のぼる高校生</span><span class="nm">「ぜえぜえ坂」</span></li>
-        <li><span class="who">下り坂が楽しい小学生</span><span class="nm">「ジェットコースター坂」</span></li>
-        <li><span class="who">買い物帰りのおばあさん</span><span class="nm">「ひとやすみ坂」</span></li>
-      </ul>
-      <p>地図には、いろんな人の見え方が重なっていきます。あなたの名前も、その1つに。</p>
-
-      <h4 class="sub-head">世界のこんなHOOK</h4>
-      <p>地図は世界中につながっています。ほかの街のHOOKを見るだけで、旅をしている気分に。<span class="ex-mark">例</span></p>
-      <ul class="world-hooks">
-        <li><span class="place">台湾・台北</span><span class="nm">「バイクの滝」</span>信号が青になると、スクーターが一気に流れ出す交差点</li>
-        <li><span class="place">オランダ・アムステルダム</span><span class="nm">「ベル合唱橋」</span>自転車のベルが鳴りやまない橋</li>
-        <li><span class="place">北海道・札幌</span><span class="nm">「つるつる横断歩道」</span>冬になると、こおってすべる横断歩道</li>
-      </ul>
-
-      <h3 class="shiori-head" id="shiori-rent">自転車がなくても</h3>
-      <p>自転車をもっていなくても大丈夫。駅の近くなどにあるシェアサイクル（スマホのアプリで借りられる自転車）や、観光地のレンタサイクルを借りれば、すぐに始められます。</p>
-      <p>地図アプリで「シェアサイクル」「レンタサイクル」と検索すると、近くの借りられる場所が見つかります。</p>
-
-      <h3 class="shiori-head">イベントから始めてみる</h3>
-      <p>ひとりでは不安なら、まずはイベントに参加してみよう。トップページの「この辺りのHOOK散走」で、近くのイベントが見つかります。</p>
-      <p><a class="btn btn-yellow" href="index.html#band">イベントをさがす →</a></p>
-    </section>
-
-    <!-- ===================== あそびかたで見る ===================== -->
     <section class="rulebook" id="asobikata" aria-labelledby="ruleTitle">
-      <p class="view-label">あそびかたで見る</p>
-
       <div class="rb-cover">
         <h2 id="ruleTitle" class="rb-title"><span>HOOK散走</span>あそびかた</h2>
         <ul class="rb-badges">
@@ -136,64 +59,39 @@
       <h3 class="rb-head">あそびかた</h3>
       <ol class="rb-steps">
         <li><span class="step-tag">STEP 1</span><svg class="ico"><use href="#i-bike"/></svg><div><strong>走る</strong>自転車で、いつもの道のとなりを走ろう。ゆっくりでOK。</div></li>
-        <li><span class="step-tag">STEP 2</span><svg class="ico"><use href="#i-hook"/></svg><div><strong>見つける</strong>「ん？」と引っかかるもの（HOOK）を見つけたら、安全な場所に止まろう。</div></li>
-        <li><span class="step-tag">STEP 3</span><svg class="ico"><use href="#i-tag"/></svg><div><strong>名づける</strong>そのHOOKに、自分だけの名前をつけよう。例：「カレー時空」</div></li>
-        <li><span class="step-tag">STEP 4</span><svg class="ico"><use href="#i-pin"/></svg><div><strong>シェアする</strong>
+        <li><span class="step-tag">STEP 2</span><svg class="ico"><use href="#i-hook"/></svg><div><strong>見つける</strong>「ん？」と引っかかるもの（HOOK）を見つけたら、速度を落として感じてみよう。</div></li>
+        <li><span class="step-tag">STEP 3</span><svg class="ico"><use href="#i-tag"/></svg><div><strong>名づける</strong>そのHOOKに、自分だけの名前をつけよう。たとえば——
+          <ul class="name-examples">
+            <li>毎朝ここだけ渋滞する交差点に「<strong>朝の関所</strong>」</li>
+            <li>夜になると屋台があらわれて、道の景色が変わる通りに「<strong>夜だけ商店街</strong>」</li>
+            <li>夜、高架下が真っ暗で、人も自転車も見えない場所に「<strong>闇トンネル</strong>」</li>
+          </ul></div></li>
+        <li><span class="step-tag">STEP 4</span><svg class="ico"><use href="#i-pin"/></svg><div><strong>シェアする</strong>シェアするのは、HOOKにつけた<b>名前</b>。<b>どんな意味か</b>も、書きたければ書けます。
           <ol class="share-steps">
             <li><a href="index.html">トップの地図</a>をひらく</li>
             <li><span class="ui-btn ui-mint">シェアする</span> を押す</li>
             <li>ピンを合わせて <span class="ui-btn ui-mint">ここにする</span></li>
-            <li>名前を入れて <span class="ui-btn ui-mint">シェアする</span></li>
+            <li>名前を入れて（意味は書かなくてもOK） <span class="ui-btn ui-mint">シェアする</span></li>
           </ol></div></li>
+        <li><span class="step-tag">STEP 5</span><svg class="ico"><use href="#i-globe"/></svg><div><strong>ほかの人のHOOKを見る</strong>地図を動かすと、ほかの人がつけた名前が見られます。</div></li>
       </ol>
       <p class="rb-clear"><svg class="ico"><use href="#i-star"/></svg><span><strong>クリア！</strong>HOOKが1つ見つかったら、それだけで大成功。</span></p>
 
-      <h3 class="rb-head">ルール</h3>
-      <ol class="rb-rules">
-        <li>走りながらスマホを見ない。</li>
-        <li>書きこむときは、安全な場所に止まる。</li>
-        <li>交通ルールを守る。</li>
+      <h3 class="rb-head">レベルアップ</h3>
+      <ol class="rb-levels">
+        <li class="lv2"><span class="lv">Lv.2</span><span class="stars" aria-label="ほし2つ">★★</span><strong class="lv-title">HOOKコレクター</strong>「いい」「いや」「へん」を 1こずつ見つけろ！</li>
+        <li class="lv3"><span class="lv">Lv.3</span><span class="stars" aria-label="ほし3つ">★★★</span><strong class="lv-title">においハンター</strong>目をつかわずに、においや音で見つけろ！</li>
+        <li class="lv4"><span class="lv">Lv.4</span><span class="stars" aria-label="ほし4つ">★★★★</span><strong class="lv-title">よるのたんけんたい</strong>夜や雨の日の道を、しらべに行こう！</li>
+        <li class="lv5"><span class="lv">Lv.5</span><span class="stars" aria-label="ほし5つ">★★★★★</span><strong class="lv-title">なづけ名人</strong>だれかとおなじ場所で名前をつけて、どっちがおもしろいかくらべよう！</li>
       </ol>
 
-      <h3 class="rb-head">レベルアップ</h3>
-      <ul class="rb-levels">
-        <li><span class="lv">Lv.2</span>いつもと違う道を選んでみよう。</li>
-        <li><span class="lv">Lv.3</span>五感をつかおう。におい、音、風にも注目。</li>
-        <li><span class="lv">Lv.4</span>自分とちょっと違う人と一緒にやって、名前を見せ合おう。</li>
-      </ul>
-
       <h3 class="rb-head">こんな楽しみ方も</h3>
-      <div class="rb-extras">
-        <section>
-          <h4 class="sub-head">同じ場所、ちがう名前</h4>
-          <p>駅前の長い坂。見る人によって、こんなに名前がちがいます。<span class="ex-mark">例</span></p>
-          <ul class="same-place">
-            <li><span class="who">自転車で毎日のぼる高校生</span><span class="nm">「ぜえぜえ坂」</span></li>
-            <li><span class="who">下り坂が楽しい小学生</span><span class="nm">「ジェットコースター坂」</span></li>
-            <li><span class="who">買い物帰りのおばあさん</span><span class="nm">「ひとやすみ坂」</span></li>
-          </ul>
-          <p>地図には、いろんな人の見え方が重なっていきます。あなたの名前も、その1つに。</p>
-        </section>
-        <section>
-          <h4 class="sub-head">世界のこんなHOOK</h4>
-          <p>地図は世界中につながっています。ほかの街のHOOKを見るだけで、旅をしている気分に。<span class="ex-mark">例</span></p>
-          <ul class="world-hooks">
-            <li><span class="place">台湾・台北</span><span class="nm">「バイクの滝」</span>信号が青になると、スクーターが一気に流れ出す交差点</li>
-            <li><span class="place">オランダ・アムステルダム</span><span class="nm">「ベル合唱橋」</span>自転車のベルが鳴りやまない橋</li>
-            <li><span class="place">北海道・札幌</span><span class="nm">「つるつる横断歩道」</span>冬になると、こおってすべる横断歩道</li>
-          </ul>
-        </section>
-        <section>
-          <h4 class="sub-head">自転車がなくても</h4>
-          <p>自転車をもっていなくても大丈夫。駅の近くなどにあるシェアサイクル（スマホのアプリで借りられる自転車）や、観光地のレンタサイクルを借りれば、すぐに始められます。</p>
-          <p>地図アプリで「シェアサイクル」「レンタサイクル」と検索すると、近くの借りられる場所が見つかります。</p>
-        </section>
-        <section>
-          <h4 class="sub-head">イベントから始めてみる</h4>
-          <p>ひとりでは不安なら、まずはイベントに参加してみよう。トップページの「この辺りのHOOK散走」で、近くのイベントが見つかります。</p>
-          <p><a class="btn btn-yellow" href="index.html#band">イベントをさがす →</a></p>
-        </section>
-      </div>
+      <ul class="rb-extras">
+        <li><svg class="ico"><use href="#i-tag"/></svg><strong>人によって<br>名前がちがう！</strong><p>おなじ坂でも、「ぜえぜえ坂」とよぶ人も、「ジェットコースター坂」とよぶ人もいるよ。<span class="ex-mark">例</span></p></li>
+        <li><svg class="ico"><use href="#i-globe"/></svg><strong>世界のHOOKを<br>のぞこう</strong><p>台湾には「バイクの滝」があるよ。地図で、せかい旅行気分！<span class="ex-mark">例</span></p></li>
+        <li><svg class="ico"><use href="#i-bike"/></svg><strong>自転車がなくても<br>だいじょうぶ</strong><p>かりられる自転車（シェアサイクル）でもOK！</p></li>
+        <li><svg class="ico"><use href="#i-megaphone"/></svg><strong>みんなで<br>やってみよう</strong><p>ひとりじゃないから、あんしん。近くのイベントにいってみよう。</p><a class="btn btn-yellow" href="index.html#band">イベントをさがす →</a></li>
+      </ul>
     </section>
 
     <p class="start-end"><a class="btn btn-mint" href="index.html">地図をひらいてみる →</a></p>
