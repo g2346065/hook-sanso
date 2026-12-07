@@ -1045,3 +1045,40 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
 @media (max-width: 760px) {
   .support-relation .rel-node:last-child::after { display: block; height: calc(1.2rem + 2px); }
 }
+
+/* ---------- はじめよう：あそびかたPDFのダウンロード ---------- */
+/* リード文の下、説明書の外に置く */
+.start-pdf { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0 0 1em; }
+.start-pdf .btn { white-space: normal; max-width: 100%; }
+.start-pdf .ico { width: 1.2rem; height: 1.2rem; }
+.start-pdf small { font-size: 0.85rem; color: #555; }
+
+/* ---------- 印刷・PDF（はじめようページ） ----------
+   pdf/hook-sanso-asobikata.pdf は、この見た目で start.html を印刷して作る（tools/make-start-pdf.ps1）。
+   「あそびかた」の説明書だけを、A4一枚に収める（「こんな時に、HOOK散走」は入れない） */
+@media print {
+  @page { size: A4; margin: 8mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html { font-size: 11.5px; }
+  .site-header, .article h1, .start-lead, .start-pdf, .start-end, .site-footer { display: none; }
+  .start .rb-head:has(+ .rb-cases), .rb-cases { display: none; }
+  .article { padding: 0; max-width: none; }
+  .rulebook { margin: 0; padding-bottom: 1.2rem; box-shadow: none; }
+  .rb-cover { padding-top: 1rem; padding-bottom: 1.1rem; }
+  .start .rb-title { margin-bottom: 0.6rem; }
+  .start .rb-head { margin: 1.3rem 0 0.7rem; }
+  /* じゅんびするもの：枠つきのカード3つ（広い画面と同じ形） */
+  .rb-items { grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+  .rb-items li { padding: 0.6rem 1rem; border: var(--line); border-radius: 12px; align-content: flex-start; }
+  .rb-items .dots { flex: none; min-width: 0; border: none; margin-left: auto; }
+  .rb-items small { padding-left: 2.2rem; }
+  .start .rb-flow .ico { width: 3.4rem; height: 3.4rem; padding: 0.7rem; }
+  .rb-flow { margin-bottom: 1.2rem; }
+  .rb-flow li:not(:last-child)::after { top: 1rem; }
+  /* STEP：縦1列 */
+  .rb-steps { gap: 1.2rem; }
+  .rb-steps > li { padding: 1.2rem 1rem 0.7rem; }
+  .name-examples { max-width: 36rem; }
+  .rb-clear { margin-top: 1.2rem; }
+  .rb-steps > li, .rb-clear, .rb-cover, .rb-flow { break-inside: avoid; }
+}
