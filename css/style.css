@@ -1046,30 +1046,12 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
   .support-relation .rel-node:last-child::after { display: block; height: calc(1.2rem + 2px); }
 }
 
-/* ---------- HOOK散走とは：いちばん伝えたい一文を大きく ---------- */
-.about-statement {
-  margin: 0 0 1.8rem;
-  padding: 1.4rem clamp(1rem, 4vw, 2rem);
-  border: var(--line);
-  border-radius: var(--radius);
-  background: var(--mint-light);
-  box-shadow: 6px 6px 0 var(--ink);
-  font-size: clamp(1.45rem, 4.2vw, 2.2rem);
-  font-weight: 900;
-  line-height: 1.5;
-}
-/* 言葉のかたまりごとに改行する（「＝」や「HOOKに、」が途中で切れないように） */
-.about-statement b { display: inline-block; font-weight: inherit; }
-.about-statement mark { padding: 0 0.15em; background: linear-gradient(transparent 55%, var(--yellow) 55%); color: inherit; }
-.about-statement span { display: block; margin-top: 0.6rem; font-size: 0.6em; font-weight: 700; }
-.about-statement strong { font-weight: 900; color: var(--mint-dark); }
-
 /* ---------- はじめよう：あそびかたPDFのダウンロード ---------- */
-/* 説明書の表紙（ミントの帯）の中、バッジの下に置く */
-.start-pdf { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 1rem 0 0; }
+/* リード文の下、説明書の外に置く */
+.start-pdf { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0 0 1em; }
 .start-pdf .btn { white-space: normal; max-width: 100%; }
 .start-pdf .ico { width: 1.2rem; height: 1.2rem; }
-.start-pdf small { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+.start-pdf small { font-size: 0.85rem; color: #555; }
 
 /* ---------- 印刷・PDF（はじめようページ） ----------
    pdf/hook-sanso-asobikata.pdf は、この見た目で start.html を印刷して作る（tools/make-start-pdf.ps1）。

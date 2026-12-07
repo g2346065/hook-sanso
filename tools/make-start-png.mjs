@@ -1,5 +1,4 @@
 // 「はじめよう」ページ（start.html）の「あそびかた」説明書を、PDFと同じ見た目（印刷用）でPNGにする。
-// PDFと違い、説明書の中のダウンロードボタンも写す。
 // 出力：pdf/hook-sanso-asobikata.png
 // 使い方：サイトを http://127.0.0.1:8000 で開いた状態で（例：python -m http.server 8000 --bind 127.0.0.1）
 //   node tools/make-start-png.mjs
@@ -70,9 +69,7 @@ try {
   await s('Page.navigate', { url: URL_ });
   await loaded;
   await s('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => true)', awaitPromise: true });
-  // 画像には、説明書の中の［あそびかたをPDFでダウンロード］ボタンも写す（PDFには入れない）
-  await s('Runtime.evaluate', { expression: `document.body.style.padding = '${PAD}px';
-    document.head.insertAdjacentHTML('beforeend', '<style>.rulebook .start-pdf { display: flex !important; }</style>')` });
+  await s('Runtime.evaluate', { expression: `document.body.style.padding = '${PAD}px'` });
   await sleep(500);
   const { result } = await s('Runtime.evaluate', {
     expression: 'JSON.stringify((() => { const r = document.querySelector(".rulebook").getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height }; })())',
