@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>HOOK散走 あそびかた（A4）</title>
+  <!-- 「はじめよう」ページ（start.html）の「HOOK散走 あそびかた」の箱から「こんな時に、HOOK散走」を除いたA4 1枚の版。
+       これをPDFに書き出したものが pdf/hook-sanso-asobikata.pdf（作り方は SPEC.md の 2-2）。 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* 並びはサイトの「はじめよう」（PCの広い画面）と同じ。A4の印刷できる幅に合わせて、全体を zoom で縮小する */
+    @page { size: A4; margin: 10mm 12mm; }
+    html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .article.a4 { --z: 0.63; width: calc(186mm / var(--z) - 8px); max-width: none; margin: 0; padding: 0 6px 6px 0; font-size: 1.06rem; zoom: var(--z); }
+    .a4 .rulebook { margin-top: 0; }
+    .a4 a { text-decoration: none; pointer-events: none; }
+    /* サイトの広い画面（960px以上）と同じ指定 */
+    .a4 .rb-items { grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+    .a4 .rb-items li { padding: 0.7rem 1rem; border: var(--line); border-radius: 12px; align-content: flex-start; }
+    .a4 .rb-items .dots { flex: none; min-width: 0; border: none; margin-left: auto; }
+    .a4 .rb-items small { padding-left: 2.2rem; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9.5 9h6l3 7.5"/><path d="M9.5 9l2.5 7.5L15.5 9"/><path d="M8 6.5h3"/><path d="M15.5 9l-1-3h2.5"/></symbol>
+    <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M3 16a9 9 0 0 1 18 0z"/><path d="M12 7v9"/><path d="M7.5 9.5 9 16"/><path d="M16.5 9.5 15 16"/><path d="M5 16v2h14v-2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-hook" viewBox="0 0 24 24"><circle cx="15" cy="3.8" r="1.5"/><path d="M15 5.3v9.2a5 5 0 0 1-10 0V12"/><path d="M5 12l2.5 2.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 11V3.5h7.5L21 14l-7.5 7.5z"/><circle cx="7.5" cy="8" r="1.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c-3 3.2-3 14.8 0 18"/><path d="M12 3c3 3.2 3 14.8 0 18"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2"/><path d="M3 13h18"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0"/><path d="M14 20a4 4 0 0 1 7.5-2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8z"/></symbol>
+  </svg>
+
+  <main class="article start a4">
+    <section class="rulebook" id="asobikata" aria-labelledby="ruleTitle">
+      <div class="rb-cover">
+        <h2 id="ruleTitle" class="rb-title"><span>HOOK散走</span>あそびかた</h2>
+        <ul class="rb-badges">
+          <li><svg class="ico"><use href="#i-people"/></svg><span><small>にんずう</small>1人〜</span></li>
+          <li><svg class="ico"><use href="#i-clock"/></svg><span><small>じかん</small>すきなだけ</span></li>
+          <li><svg class="ico"><use href="#i-bike"/></svg><span><small>ねんれい</small>自転車に乗れる人なら だれでも</span></li>
+        </ul>
+      </div>
+
+      <h3 class="rb-head">じゅんびするもの</h3>
+      <ul class="rb-items">
+        <li><svg class="ico"><use href="#i-bike"/></svg>自転車<span class="dots"></span>1台<small>（借りてもOK）</small></li>
+        <li><svg class="ico"><use href="#i-helmet"/></svg>ヘルメット<span class="dots"></span>1つ</li>
+        <li><svg class="ico"><use href="#i-phone"/></svg>スマホ<span class="dots"></span>1台<small>（地図にシェアするとき）</small></li>
+      </ul>
+
+      <h3 class="rb-head">あそびかた</h3>
+      <ol class="rb-flow" aria-label="あそびかたの流れ">
+        <li><svg class="ico"><use href="#i-bike"/></svg>走る</li>
+        <li><svg class="ico"><use href="#i-hook"/></svg>見つける</li>
+        <li><svg class="ico"><use href="#i-tag"/></svg>名づける</li>
+        <li><svg class="ico"><use href="#i-pin"/></svg>シェア</li>
+        <li><svg class="ico"><use href="#i-globe"/></svg>見る</li>
+      </ol>
+      <ol class="rb-steps">
+        <li><span class="step-tag">STEP 1</span><svg class="ico"><use href="#i-bike"/></svg><div><strong>走る</strong>自転車で、まちをゆっくり走ろう。行き先は決めなくてOK！</div></li>
+        <li><span class="step-tag">STEP 2</span><svg class="ico"><use href="#i-hook"/></svg><div><strong>見つける</strong>「ん？」と思ったら、スピードを落として、じっくり感じてみよう。</div></li>
+        <li><span class="step-tag">STEP 3</span><svg class="ico"><use href="#i-tag"/></svg><div><strong>名づける</strong>見つけたHOOKに、自分だけの名前をつけよう。たとえば——
+          <ul class="name-examples">
+            <li>毎朝ここだけ渋滞する交差点に「<strong>朝の関所</strong>」</li>
+            <li>夜になると屋台があらわれて、道の景色が変わる通りに「<strong>夜だけ商店街</strong>」</li>
+            <li>夜、高架下が真っ暗で、人も自転車も見えない場所に「<strong>闇トンネル</strong>」</li>
+          </ul></div></li>
+        <li><span class="step-tag">STEP 4</span><svg class="ico"><use href="#i-pin"/></svg><div><strong>シェアする</strong>シェアするのは、HOOKにつけた<b>名前</b>。<b>どんな意味か</b>も、書きたかったら書いてね。
+          <ol class="share-steps">
+            <li><a href="index.html">トップの地図</a>をひらく</li>
+            <li><span class="ui-btn ui-mint">シェアする</span> を押す</li>
+            <li>ピンを合わせて <span class="ui-btn ui-mint">ここにする</span></li>
+            <li>名前を入れて（意味は書かなくてもOK） <span class="ui-btn ui-mint">シェアする</span></li>
+          </ol></div></li>
+        <li><span class="step-tag">STEP 5</span><svg class="ico"><use href="#i-globe"/></svg><div><strong>ほかの人のHOOKを見る</strong>地図を動かすと、ほかの人がつけた名前が見られるよ。</div></li>
+      </ol>
+      <p class="rb-clear"><svg class="ico"><use href="#i-star"/></svg><span><strong>クリア！</strong>HOOKが1つ見つかったら、それだけで大成功！</span></p>
+
+    </section>
+  </main>
+</body>
+</html>
