@@ -13,6 +13,7 @@
 - `start.html`：はじめよう
 - `support.html`：サポートする（応援したいお店・地域の人向け）
 - `css/` `js/` `img/`：見た目・動き・画像
+- `pdf/`：はじめようページの「あそびかた」のPDFと画像、その元になるページ `asobikata-a4.html`（作り直しは `tools/make-start-pdf.ps1` と `tools/make-start-png.mjs`）
 - `supabase/`：データベース作成用SQLと準備手順
 - `SPEC.md`：仕様書 ／ `COPY.md`：画面の文言 ／ `about_draft.md`：サイトの文章
 

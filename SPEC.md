@@ -90,9 +90,8 @@
 - **あそびかたのPDF（v0.5）**：リード文の下に［あそびかたをダウンロード（PDF・A4 1枚）］ボタンを置き、`pdf/hook-sanso-asobikata.pdf` をダウンロードさせる（保存名は「HOOK散走_あそびかた.pdf」）。
   - 中身は「HOOK散走 あそびかた」の箱（バッジ・じゅんびするもの・あそびかた STEP1〜5・クリア！）。ページの大見出し・リード文と「こんな時に、HOOK散走」は入れない。
   - 元のページは `pdf/asobikata-a4.html`（並びはサイトのPC表示と同じ：題の下にバッジ、じゅんびするもの3つの枠、STEPは縦1列。全体を縮小してA4 1枚に収める）。ページの文を変えたら、こちらも直してPDFを作り直す。
-  - 作り直し方：ローカルサーバー（`python -m http.server 8080`）を動かした状態で、Edgeで書き出す。
-    `msedge --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=pdf\hook-sanso-asobikata.pdf http://localhost:8080/pdf/asobikata-a4.html`
-    2ページになったら、`asobikata-a4.html` の `--z`（縮小率）を小さくする。
+  - 作り直し方：サイトを `http://127.0.0.1:8000` で開いた状態で（例：`python -m http.server 8000 --bind 127.0.0.1`）、`tools/make-start-pdf.ps1` を実行する（Edge の印刷機能でPDFにする）。2ページになったら、`asobikata-a4.html` の `--z`（縮小率）を小さくする。
+  - 同じ見た目の画像（PNG）を `pdf/hook-sanso-asobikata.png` に置く。作り直すときは `node tools/make-start-png.mjs`。ページからのダウンロードはPDFだけ。
 
 **入口**
 - ナビに「はじめよう」を追加（全ページ）。スマホなど狭い画面では、ナビをロゴの下の2段目に並べる。
@@ -389,6 +388,11 @@
 ├─ support.html      サポートする（応援したいお店・地域の人向け）
 ├─ css/style.css
 ├─ img/              イラストなど
+├─ pdf/asobikata-a4.html         あそびかたPDFの元になるページ（A4 1枚）
+├─ pdf/hook-sanso-asobikata.pdf  はじめようページのPDF（あそびかた）
+├─ pdf/hook-sanso-asobikata.png  同じ見た目の画像
+├─ tools/make-start-pdf.ps1      そのPDFを作り直すスクリプト
+├─ tools/make-start-png.mjs      その画像を作り直すスクリプト
 ├─ js/config.js      SupabaseのURLと公開キー（空ならデモモード）
 ├─ js/store.js       データの読み書き（デモ⇔Supabaseの切り替え口）
 ├─ js/dummy-data.js  デモ用ダミーデータ
