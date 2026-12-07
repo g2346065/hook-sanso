@@ -8,9 +8,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=36">
+  <link rel="stylesheet" href="css/style.css?v=38">
 </head>
 <body>
+  <!-- アイコン（線画） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9.5 9h6l3 7.5"/><path d="M9.5 9l2.5 7.5L15.5 9"/><path d="M8 6.5h3"/><path d="M15.5 9l-1-3h2.5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c-3 3.2-3 14.8 0 18"/><path d="M12 3c3 3.2 3 14.8 0 18"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5v.5"/><path d="M15 9.5v.5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H15.5"/><path d="M8.5 3.5c-.8 1 .8 2 0 3"/><path d="M12 3.5c-.8 1 .8 2 0 3"/></symbol>
+  </svg>
+
   <header class="site-header">
     <a class="logo" href="index.html"><small>街の収穫-散シング</small>HOOK<span>散走</span></a>
     <nav class="site-nav">
@@ -24,16 +36,19 @@
   <main class="article">
     <h1>HOOK散走とは？</h1>
 
+    <p>身近な街を五感でセンシングし、発見を収穫として持ち帰る<strong>散シング</strong>。<br>
+    それを実現するのが、<strong>HOOK散走</strong>。</p>
+
     <p>五感を研ぎ澄ませて、自転車で地域をゆっくり走る。<br>
-    すると、いつもならスルーしてしまうけれど、ちょっと引っかかることに出会います。<br>
+    すると、普段ならスルーしてしまうけど、ちょっと引っかかることに出会う。<br>
     いいなと思うこと。いやだなと思うこと。なんだか奇妙なこと。</p>
 
-    <p>その引っかかり＝<strong>HOOK</strong>に、<strong>名前を付ける</strong>。<br>
+    <p>見逃しがちな地域のちょっとひっかかること＝<strong>HOOK</strong>に、<strong>名づける</strong>。<br>
     それが <strong>HOOK散走</strong> です。</p>
 
     <h2>「HOOKに名付ける」とは</h2>
-    <p>見つけたHOOKに名前を付けると、HOOKに隠れる問題も「<strong>自分事化</strong>」できます。<br>
-    そして名前があることで、ほかの人とも<strong>共有できる</strong>ようになります。</p>
+    <p>見つけたHOOKに名前を付けると、親しみのある「<strong>わたしの街のこと</strong>」になる。<br>
+    そして名前があることで、ほかの人とも<strong>共有できる</strong>ようになる。</p>
     <p>たとえば——</p>
     <ul class="examples">
       <li>毎朝ここだけ渋滞する交差点に「<strong>朝の関所</strong>」</li>
@@ -44,10 +59,10 @@
     <h2 id="howto">やり方</h2>
     <p class="section-lead">HOOKに出会って、名づける</p>
     <ol class="steps">
-      <li><strong>走る</strong>自転車で、地域をゆっくり走ります。目的地は決めなくてOK。</li>
-      <li><strong>引っかかる（HOOK）</strong>「ん？」と思ったら、速度を落として、じっくり感じます。</li>
+      <li><strong>走る</strong><a href="start.html">始め方ガイド</a>に沿って、自転車で、地域をゆっくり走ります。</li>
+      <li><strong>引っかかる（HOOK）</strong>「あ！」「ん？」と思ったら、速度を落として、五感でじっくり感じます。</li>
       <li><strong>名付ける</strong>その引っかかりに、自分の感覚で名前を付けます。</li>
-      <li><strong>地図でシェアする（できたら）</strong>名付けたHOOKは、できたら地図にも残してみましょう。<br>専用サイトに、名づけたHOOKをシェアします。</li>
+      <li><strong>地図でシェアする（できたら）</strong>名付けたHOOKは、できたら地図にも残してみましょう。<br>専用サイトに、名付けたHOOKをシェアします。</li>
     </ol>
     <p class="note">※ 走行中のスマホ操作は危険です。必ず安全な場所に止まってから書き込んでください。</p>
 
@@ -61,77 +76,93 @@
     </ol>
 
     <h2 class="page-title" id="connect">HOOK散走がつなぐもの</h2>
-    <p>HOOK散走には、<strong>きっかけを与える人・散走する人・社会課題を解決する人</strong>の3つの立場の人が関わります。このサイトの地図は、その3者をつなぎ、支える<strong>プラットフォーム</strong>です。</p>
-    <figure class="relation" aria-label="HOOK散走がつなぐ人たちの関係図">
+    <p>このサイトの地図は、<strong>3つの活動をつなぐプラットフォーム</strong>として働きます。</p>
+
+    <!-- まとめ図：散走する → 地域をよりよくする → 世界中で起こる。土台は地図（4つの機能） -->
+    <figure class="relation cycle" aria-label="散走から地域・世界がよりよくなっていく流れと、それをつなぐ地図の図">
+      <div class="cycle-loop"><span class="rel-label">他の地域の活動が、新しい散走・地域をよりよくする活動のきっかけになる</span></div>
       <div class="rel-actors">
         <div class="rel-node">
-          <span class="rel-icon-wrap"><svg class="rel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l6 4V6l-6 4H3z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M19 7a7 7 0 0 1 0 10"/></svg></span>
-          <span class="rel-role">きっかけを与える人</span>
-          <span class="rel-desc">私たちの価値観に共感して、地域でHOOK散走のイベントを仕掛けてくれる人</span>
-          <span class="rel-use">地図で：イベントを告知・報告</span>
+          <span class="rel-icon-wrap"><svg class="rel-icon"><use href="#i-bike"/></svg></span>
+          <span class="rel-role">散走する</span>
+          <span class="rel-desc">散走する人が身近な地域に目を向け、違和感や魅力に気づく</span>
         </div>
-        <div class="rel-arrow"><span class="rel-label">きっかけを<br>届ける</span><svg class="rel-mark" viewBox="0 0 64 16" aria-hidden="true"><path d="M2 8h56"/><path d="M50 2l8 6-8 6"/></svg></div>
+        <div class="rel-arrow"><span class="rel-label">名付けて<br>シェアする</span><svg class="rel-mark" viewBox="0 0 64 16" aria-hidden="true"><path d="M2 8h56"/><path d="M50 2l8 6-8 6"/></svg></div>
         <div class="rel-node">
-          <span class="rel-icon-wrap"><svg class="rel-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9.5 9h6l3 7.5"/><path d="M9.5 9l2.5 7.5L15.5 9"/><path d="M8 6.5h3"/><path d="M15.5 9l-1-3h2.5"/></svg></span>
-          <span class="rel-role">散走する人</span>
-          <span class="rel-desc">通勤で自転車を使う人、自転車を借りて試してみる人</span>
-          <span class="rel-use">地図で：HOOKをシェアする</span>
+          <span class="cycle-mini" aria-hidden="true">
+            <span class="rel-icon-wrap"><svg class="rel-icon"><use href="#i-bike"/></svg></span>
+            <span class="cycle-hook">HOOK</span>
+            <span class="rel-icon-wrap rel-icon-mint"><svg class="rel-icon"><use href="#i-bulb"/></svg></span>
+          </span>
+          <span class="rel-role">地域をよりよくする</span>
+          <span class="rel-desc">散走する人が集めたHOOKが、地域をよりよくする活動につながる</span>
         </div>
-        <div class="rel-arrow"><span class="rel-label">リアルな声を<br>届ける</span><svg class="rel-mark" viewBox="0 0 64 16" aria-hidden="true"><path d="M2 8h56"/><path d="M50 2l8 6-8 6"/></svg></div>
+        <div class="rel-arrow"><span class="rel-label">他の街へ<br>伝わる</span><svg class="rel-mark" viewBox="0 0 64 16" aria-hidden="true"><path d="M2 8h56"/><path d="M50 2l8 6-8 6"/></svg></div>
         <div class="rel-node">
-          <span class="rel-icon-wrap"><svg class="rel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
-          <span class="rel-role">社会課題を解決する人</span>
-          <span class="rel-desc">自治体、ソーシャルビジネス、商店街の組合など</span>
-          <span class="rel-use">地図で：地域のリアルを知る<br>地域のHOOKから社会課題を解決する</span>
+          <span class="rel-icon-wrap rel-icon-mint"><svg class="rel-icon"><use href="#i-globe"/></svg></span>
+          <span class="rel-role">世界中で起こる</span>
+          <span class="rel-desc">地域での活動が、社会で同時多発的に行われる</span>
         </div>
       </div>
-      <div class="rel-base">
-        <span class="rel-icon-wrap"><svg class="rel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg></span>
-        <span><span class="rel-role">HOOK散走の地図（このサイト）</span>
-        <span class="rel-desc">きっかけを与え、集められたHOOKをリアルな声として地域課題解決につなげる</span></span>
+      <div class="rel-base cycle-base">
+        <span><span class="rel-role">HOOK散走の地図</span>
+        <span class="rel-desc">3つの活動をつなぐプラットフォームとして働く</span></span>
+        <ul class="cycle-funcs">
+          <li><svg class="rel-icon"><use href="#i-eye"/></svg>HOOKをシェアする</li>
+          <li><svg class="rel-icon"><use href="#i-smile"/></svg>他人のHOOKに共感する</li>
+          <li><svg class="rel-icon"><use href="#i-flag"/></svg>イベントを開く</li>
+          <li><svg class="rel-icon"><use href="#i-cup"/></svg>お接待する</li>
+        </ul>
       </div>
     </figure>
-    <p>世界のあちこちで、誰かがきっかけをつくり、誰かが違和感に名づけ、誰かがその声を拾って社会課題を解きはじめる。<br>
+    <p>世界のあちこちで、誰かが違和感や魅力に名づけ、誰かがその声を拾って、地域をよりよくしはじめる。<br>
     そんなつながりが<strong>世界各地で同時に</strong>うまれ、地図を通して、ほかの地域へと<strong>伝わっていきます</strong>。</p>
+    <p class="merits-after"><strong>ちょっとついでに見つけたHOOKがシェアされることで、社会がよりよくなっていく。</strong></p>
+
+
     <p>ここからは、それぞれの立場から見たHOOK散走を紹介します。</p>
 
-    <div class="part"><span class="rel-icon-wrap"><svg class="rel-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9.5 9h6l3 7.5"/><path d="M9.5 9l2.5 7.5L15.5 9"/><path d="M8 6.5h3"/><path d="M15.5 9l-1-3h2.5"/></svg></span><span class="part-label">散走する人へ</span></div>
+    <div class="part"><span class="rel-icon-wrap"><svg class="rel-icon"><use href="#i-bike"/></svg></span><span class="part-label">散走する人へ</span></div>
     <p class="part-lead">通勤や買い物のついでに、または自転車を借りて、HOOK散走をしてみる人。</p>
 
     <h2>散走する人にうまれること</h2>
-    <p>HOOK散走は、まず走る人自身にとって、楽しくてうれしいものです。</p>
+    <p>HOOK散走は、まず走る人自身にとって、楽しくてうれしいものです。<br>
+    自分の散走が、よりよい社会の形成へつながっていきます。</p>
     <div class="merits">
       <section>
-        <h3>地域に愛着がわく</h3>
-        <p>HOOKしたことは、自分で見つけた社会課題のようなもの。だから<strong>自分事</strong>になり、地域への愛着がわいてきます。</p>
+        <h3>感覚が研ぎ澄まされる</h3>
+        <p>五感を研ぎ澄ませて街を散走する。葉のゆれる音、パンの香り、肌にあたる風。<br>
+        走るほど、普段の生活で鈍っていた感覚が、<strong>研ぎ澄まされていく</strong>。気づけば、<strong>心までととのっている</strong>。</p>
       </section>
       <section>
-        <h3>五感で、リフレッシュできる</h3>
-        <p>スマホから顔を上げて、風や音、においを感じながらゆっくり走る。普段しない体験だから、いつもの街が新鮮に見えて、気分もリフレッシュします。</p>
+        <h3>街が「私の街」になっていく</h3>
+        <p>見つけたHOOKは、自分だけの発見！ 遠いニュースだった街のトピックが、<strong>自分で見つけた「わたしの街のこと」</strong>になる。<br>
+        もしかしたら、地域のために動きたくなっちゃうかも？</p>
       </section>
       <section>
         <h3>ちょっとついでに社会貢献</h3>
-        <p>自転車でぶらっと走って、HOOKに名前を付けて伝えるだけ。それが、地域の課題を解く手がかりになります。</p>
+        <p>社会貢献って、むずかしそう？ そんなことはありません。<br>
+        買い物帰りのついでに見つけたHOOKに<strong>名前を付けてシェアするだけ</strong>。それが、街をよくするヒントになる。</p>
       </section>
     </div>
+    <p class="merits-after">散走する人ひとりでも、身近な街のことを自分の事と捉えられるきっかけになるけれど——<br>
+    <strong>効果を散走する人だけにとどめるのは、もったいない。</strong></p>
 
-    <div class="part"><span class="rel-icon-wrap"><svg class="rel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span><span class="part-label">社会課題を解決する人へ</span></div>
-    <p class="part-lead">自治体、ソーシャルビジネス、商店街の組合など、地域のリアルな声をもとに社会課題に取り組みたい人。</p>
+    <div class="part"><span class="rel-icon-wrap"><svg class="rel-icon"><use href="#i-bulb"/></svg></span><span class="part-label">地域・社会を良くしたい人たちへ</span></div>
+    <p class="part-lead">自治体、地域の商店街組合、散走した人自身など、地域や社会をよりよくしたい人。</p>
 
-    <h2>集まったHOOKが、社会課題の解決につながる</h2>
-    <p>HOOKの多くは、そこに暮らす人や通る人が日々感じている、小さな困りごとや違和感です。<br>
-    統計やアンケートには表れにくいけれど、確かにそこにある<strong>地域のリアル</strong>。それは往々にして、社会課題の入り口になっています。</p>
-    <p>名づけられたHOOKが地図に集まると、自治体やソーシャルビジネス、商店街の組合など、<strong>社会課題の解決に取り組む人たちの手がかり</strong>になります。<br>
-    ありきたりな分析ではなく、<strong>その地域に生きる人のリアルな声から、課題解決を考える</strong>ことができます。</p>
+    <h2>集まったHOOKが、地域をよりよくする活動につながる</h2>
+    <p>HOOKには、そこに暮らす人や通る人が日々感じている、小さな違和感や、まだ知られていない魅力がつまっています。<br>
+    統計やアンケートには表れにくいけれど、確かにそこにある<strong>地域のリアル</strong>です。</p>
+    <p>名づけられたHOOKが地図にたくさん集まると、その地域のリアルが浮かび上がり、<strong>地域・社会をよりよくするヒント</strong>になります。<br>
+    ありきたりな分析ではなく、<strong>その地域に生きる人のリアルな声から、地域をよりよくする手立てを考える</strong>ことができます。</p>
 
-    <div class="part"><span class="rel-icon-wrap"><svg class="rel-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l6 4V6l-6 4H3z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path d="M19 7a7 7 0 0 1 0 10"/></svg></span><span class="part-label">きっかけを与える人へ</span></div>
-    <p class="part-lead">私たちの価値観に共感して、地域でHOOK散走を仕掛けてくれる人。</p>
-
-    <h2>みんなでやってみる</h2>
-    <p>HOOK散走は、ひとりでもできますが、誰かがきっかけをつくることで、もっと多くの人に広がります。<br>
-    地図からイベントを告知したり、終わったあとに「どんなやり方をしたか」「何人で走ったか」「どんな地域の課題が見えてきたか」を報告したりできます。</p>
-    <p>ほかの街の報告を眺めてみてください。<br>
-    きっと、自分の街でもやってみたくなるはずです。</p>
+    <div class="part"><span class="rel-icon-wrap"><svg class="rel-icon"><use href="#i-heart"/></svg></span><span class="part-label">応援したい人へ</span></div>
+    <p class="part-lead">地域のお店や人など、HOOK散走を応援したい人。</p>
+    <p>HOOK散走は、地域のお店や人の応援で、もっと広がります。<br>
+    イベントを開いてはじめの一歩を後押ししたり、ほかの人のHOOKに顔マークを付けたり、お接待で現場の散走を支えたり。<br>
+    応援のしかたは「サポートする」ページで紹介しています。</p>
+    <p><a class="btn btn-coral" href="support.html">サポートする →</a></p>
 
     <p><a class="btn btn-mint" href="index.html">地図をひらいてみる →</a></p>
   </main>

@@ -97,9 +97,9 @@ button, input, textarea {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  grid-template-rows: 100%;
+  /* 高さは画面の約6割。文章が収まらないときだけ伸ばす */
+  grid-template-rows: minmax(max(60vh, 460px), auto);
   gap: clamp(1rem, 3vw, 3rem);
-  height: max(60vh, 460px);
   overflow: hidden;
   padding: 0 clamp(1.2rem, 4vw, 4rem) 0 clamp(2.2rem, 6vw, 5rem);
 }
@@ -113,7 +113,7 @@ button, input, textarea {
   width: 14px;
   background: var(--mint);
 }
-.hero-text { align-self: center; }
+.hero-text { align-self: center; padding: 1.6rem 0; }
 /* 大・中・小の3段 */
 .hero-title {
   margin: 0 0 0.6em;
@@ -122,6 +122,15 @@ button, input, textarea {
   line-height: 1.4;
   letter-spacing: 0.02em;
 }
+/* 大見出しの下の、2番目の見出し */
+.hero-catch {
+  margin: -0.2em 0 0.7em;
+  font-size: clamp(1.1rem, 1.9vw, 1.6rem);
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--mint-dark);
+}
+.hero-catch span { display: inline-block; }
 .hero-lead {
   margin: 0 0 0.6em;
   font-size: clamp(1.05rem, 1.6vw, 1.4rem);
@@ -146,6 +155,7 @@ button, input, textarea {
   object-fit: contain;
   object-position: center bottom;
   pointer-events: none;
+  contain: size;         /* 画像の元の大きさで欄の高さを押し広げない */
 }
 @media (max-width: 760px) {
   .hero {
@@ -155,14 +165,17 @@ button, input, textarea {
     gap: 0;
     padding: 0.5rem 1.2rem 2.2rem 2.2rem;
   }
-  /* 見出しの各まとまり（最長13文字）が1行に収まる大きさに */
-  .hero-title { font-size: min(6.2vw, 2.4rem); }
+  .hero-title { font-size: min(7.4vw, 2.4rem); }
+  /* 2番目の見出しの各まとまり（最長13文字）が1行に収まる大きさに */
+  .hero-catch { font-size: min(5.2vw, 1.6rem); }
+  .hero-text { padding: 0; }
   /* 狭い画面ではイラストを上に */
   .hero-illust {
     order: -1;
     width: min(70%, 340px);
     height: auto;
     margin: 0 0 0.5rem;
+    contain: none;
   }
 }
 .illust-placeholder {
@@ -459,7 +472,7 @@ button, input, textarea {
   gap: 0.6rem;
   padding: 0 clamp(1rem, 4vw, 2.5rem) 0.8rem;
 }
-.band-head h2 { margin: 0; font-size: 1.15rem; }
+.band-head h2 { margin: 0; font-size: 1.35rem; font-weight: 900; }
 .band-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .band-track { overflow: hidden; padding: 4px 0 8px clamp(1rem, 4vw, 2.5rem); }
 .band-inner {
@@ -588,21 +601,30 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
   margin: 0 auto;
   padding: 2rem clamp(1rem, 4vw, 2rem) 3rem;
 }
+/* 文字の大きさの段階（メリハリ）：大見出し 2〜2.6rem ＞ 見出し 1.6rem ＞ 小見出し 1.25rem ＞ 本文 1rem ＞ 補足 0.88rem */
 .article h1, .article .page-title {
-  font-size: 2rem;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
   margin: 0 0 1.2rem;
   border-left: 10px solid var(--mint);
   padding-left: 0.8rem;
   line-height: 1.3;
 }
 .article h2 {
-  margin: 2.4rem 0 0.8rem;
-  font-size: 1.35rem;
+  margin: 3rem 0 0.9rem;
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1.4;
   display: inline-block;
   background: linear-gradient(transparent 60%, var(--yellow) 60%);
 }
 .article p { margin: 0 0 1em; }
-.article .section-lead { margin: -0.3rem 0 1rem; font-size: 0.95rem; color: #555; }
+/* 大見出しのすぐ後の文はリード文として大きく */
+.article h1 + p { font-size: 1.2rem; font-weight: 700; line-height: 1.8; }
+/* 本文の中の大事な言葉は、黄色のマーカーで目立たせる */
+.article p strong, .merits strong { font-weight: 900; background: linear-gradient(transparent 62%, var(--yellow) 62%); }
+.article .section-lead { margin: -0.3rem 0 1.1rem; font-size: 0.88rem; color: #666; letter-spacing: 0.04em; }
 /* 2つ目の大見出し（h1と同じ見た目） */
 .article .page-title {
   display: block;
@@ -622,10 +644,11 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
 }
 .article .part .rel-icon-wrap { width: 2.6rem; height: 2.6rem; }
 .article .part .rel-icon { width: 1.5rem; height: 1.5rem; }
-.article .part-label { font-size: 1.05rem; font-weight: 900; color: var(--mint-dark); }
-.article .part-lead { font-size: 0.9rem; color: #555; }
+.article .part-label { font-size: 1.25rem; font-weight: 900; color: var(--mint-dark); }
+.article .part-lead { font-size: 0.88rem; color: #666; }
 .article .part + .part-lead + h2 { margin-top: 0.8rem; }
 .article .examples { list-style: none; padding: 0; }
+.article .examples strong { font-size: 1.15em; }
 .article .examples li {
   margin-bottom: 0.6rem;
   padding: 0.6rem 1rem;
@@ -654,13 +677,13 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
   border-radius: 50%;
   font-weight: 900;
 }
-.steps strong { display: block; font-size: 1.1rem; }
+.steps strong { display: block; font-size: 1.25rem; font-weight: 900; }
 .note { padding: 0.7rem 1rem; background: var(--mint-light); border-radius: 10px; font-size: 0.95rem; }
 #howto { scroll-margin-top: 80px; }
 .tips { padding-left: 1.4em; }
 .tips li { margin-bottom: 0.9rem; }
 .tips li::marker { color: var(--mint-dark); font-weight: 900; }
-.tips strong { display: block; }
+.tips strong { display: block; font-size: 1.1rem; font-weight: 900; }
 .merits { display: grid; gap: 0.9rem; }
 .merits section {
   padding: 0.9rem 1.1rem;
@@ -668,8 +691,8 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
   border-radius: var(--radius);
   box-shadow: 4px 4px 0 var(--mint);
 }
-.merits h3 { margin: 0 0 0.3rem; font-size: 1.1rem; }
-.merits p { margin: 0; }
+.merits h3 { margin: 0 0 0.4rem; font-size: 1.25rem; font-weight: 900; }
+.merits p { margin: 0; font-size: 0.95rem; line-height: 1.85; }
 /* 関係図（3者を横一列に並べ、下に地図＝土台。狭い画面では縦に並べる） */
 .relation { margin: 1.4rem calc(-1 * clamp(0rem, 6vw, 6rem)) 1.8rem; }
 .rel-actors { display: flex; align-items: stretch; }
@@ -706,8 +729,8 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
   background: var(--yellow);
 }
 .rel-icon { width: 1.8rem; height: 1.8rem; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.rel-role { display: block; font-weight: 900; line-height: 1.4; }
-.rel-desc { display: block; font-size: 0.8rem; line-height: 1.5; color: #555; }
+.rel-role { display: block; font-size: 1.1rem; font-weight: 900; line-height: 1.4; }
+.rel-desc { display: block; font-size: 0.82rem; line-height: 1.55; color: #666; }
 .rel-use {
   margin-top: auto;
   padding: 0.2rem 0.6rem;
@@ -762,10 +785,85 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
   .rel-base { margin-top: 1.2rem; text-align: left; }
 }
 
+.merits-after { margin-top: 1.2rem; text-align: center; line-height: 1.9; }
+.merits-after strong { font-size: 1.3rem; }
+
+/* つなぐものの図（提案資料スライド14）：上の3つの活動＋戻りの矢印、土台に地図の4つの機能 */
+.cycle .rel-node { justify-content: flex-start; }
+.cycle .rel-node .rel-icon-wrap { background: var(--yellow); }
+.cycle .rel-node .rel-icon-wrap.rel-icon-mint { background: var(--mint); }
+.cycle .rel-arrow { width: 6.4rem; }
+.cycle-mini { display: flex; align-items: center; gap: 0.3rem; }
+.cycle-hook {
+  padding: 0.1rem 0.6rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow);
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+/* 右の箱から左の箱へ戻る線（ラベルつき） */
+.cycle-loop {
+  position: relative;
+  height: 1.9rem;
+  margin: 1.4rem 16.5% 0;
+  border: 3px solid var(--mint-dark);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  text-align: center;
+}
+.cycle-loop::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  bottom: -2px;
+  border-left: 7.5px solid transparent;
+  border-right: 7.5px solid transparent;
+  border-top: 10px solid var(--mint-dark);
+}
+.cycle-loop .rel-label { display: inline-block; position: relative; top: -0.95rem; padding: 0.3rem 0.9rem; }
+.cycle-base { flex-direction: column; align-items: stretch; text-align: center; }
+.cycle-base .rel-role { font-size: 1.25rem; }
+.cycle-funcs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cycle-funcs li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.8rem 0.5rem;
+  border: var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+.cycle-funcs .rel-icon { width: 2.6rem; height: 2.6rem; padding: 0.4rem; border: 2px solid var(--ink); border-radius: 50%; }
+@media (max-width: 760px) {
+  .cycle .rel-desc { max-width: 22rem; }
+  .cycle { display: flex; flex-direction: column; }
+  .cycle .rel-actors { order: 1; }
+  .cycle-loop { order: 2; height: auto; margin: 1rem 0 0; border: 0; }
+  .cycle-base { order: 3; }
+  .cycle-loop::after { display: none; }
+  .cycle-loop .rel-label { top: 0; }
+  .cycle-loop .rel-label::before { content: "↻ "; }
+  .cycle .rel-arrow { width: auto; }
+  .cycle-funcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ---------- スマホ ---------- */
 @media (max-width: 640px) {
   .logo { font-size: 1.25rem; }
   .site-nav a { padding: 0.25em 0.6em; font-size: 0.9rem; }
+  .article h2 { font-size: 1.4rem; }
+  .article h1 + p { font-size: 1.08rem; }
   .map-wrap { height: 68vh; }
   .map-search { left: 12px; top: 56px; width: calc(100% - 24px); }
   .leaflet-top.leaflet-left { top: 100px; }
@@ -835,7 +933,8 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
   margin: 2rem 0 0.8rem;
   padding-bottom: 0.2rem;
   border-bottom: 3px solid var(--ink);
-  font-size: 1.2rem;
+  font-size: 1.45rem;
+  font-weight: 900;
 }
 .rb-items { list-style: none; padding: 0; margin-top: 0; display: grid; gap: 0.5rem; }
 .rb-items li { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; font-weight: 700; }
@@ -866,7 +965,7 @@ input:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 1p
   border-radius: 12px;
   box-shadow: 3px 3px 0 var(--mint);
 }
-.rb-steps > li > div > strong { display: block; font-size: 1.15rem; }
+.rb-steps > li > div > strong { display: block; font-size: 1.3rem; font-weight: 900; }
 .step-tag {
   position: absolute;
   top: -0.85rem;
