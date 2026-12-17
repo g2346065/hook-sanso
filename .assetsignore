@@ -1,0 +1,32 @@
+# Cloudflare Workers で公開しないファイル（書き方は .gitignore と同じ）
+# wrangler は .gitignore を見ないので、ここに書いたものだけが公開から外れます。
+
+# 鍵・ログイン情報（ここに置いても公開されないように）
+.env*
+.dev.vars*
+*.pem
+*.key
+
+# wrangler・git・エディタ・AI の設定
+.wrangler/
+.git/
+.gitignore
+.assetsignore
+wrangler.json
+wrangler.jsonc
+wrangler.toml
+node_modules/
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 作るときに使う資料（サイトには不要）
+*.md
+supabase/
+tools/
+*.pptx
+*.ps1
+*.mjs
+7p修正_プレビュー.png
